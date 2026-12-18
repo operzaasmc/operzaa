@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Old static-site URLs, kept so existing links and search results still land.
+      { source: "/index.html", destination: "/", permanent: true },
       { source: "/solutions/", destination: "/services/", permanent: true },
       { source: "/how-it-works/", destination: "/about/#approach", permanent: true },
       { source: "/blog/", destination: "/insights/", permanent: true },
