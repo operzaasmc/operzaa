@@ -12,7 +12,7 @@ export type Plan = {
 export const plans: Plan[] = [
   {
     id: "visibility",
-    name: "OPERZAA Visibility",
+    name: "OPERZAA Foundation",
     price: 499,
     tagline: "Build a solid search foundation.",
     forWho: "For small businesses establishing their online presence.",
@@ -27,12 +27,12 @@ export const plans: Plan[] = [
   },
   {
     id: "growth",
-    name: "OPERZAA Growth",
+    name: "OPERZAA Momentum",
     price: 999,
     tagline: "Grow visibility in Google and AI search.",
     forWho: "For businesses ready to compete actively for search demand.",
     featured: true,
-    inherits: "Everything in Visibility, plus:",
+    inherits: "Everything in Foundation, plus:",
     features: [
       "Ongoing technical SEO",
       "Content optimisation and production",
@@ -49,7 +49,7 @@ export const plans: Plan[] = [
     price: 1999,
     tagline: "Lead a competitive market.",
     forWho: "For established businesses in competitive markets.",
-    inherits: "Everything in Growth, plus:",
+    inherits: "Everything in Momentum, plus:",
     features: [
       "Advanced technical SEO",
       "Expanded content production",

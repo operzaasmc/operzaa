@@ -117,7 +117,7 @@ const faqs = [
   { q: "Can you guarantee that ChatGPT will recommend my business?", a: "No. Nobody can guarantee what an AI platform says. Their answers vary by prompt, user, location and over time. What we can do is improve the factors that make your business easier to find, understand and trust, and measure how your visibility changes." },
   { q: "Does AI Search Optimization replace SEO?", a: "No. AI search features draw heavily on web content that is crawlable, relevant and credible, which is what good SEO produces. AI Search Optimization is an additional layer on top of strong technical SEO and high-quality content, not a replacement." },
   { q: "How long before we see results?", a: "Technical fixes can show an effect within weeks. Meaningful growth in organic traffic and enquiries usually takes three to six months, and longer in competitive markets. We agree realistic milestones at the start." },
-  { q: "Do you write the content?", a: "Yes, content optimisation and production are included from the Growth package upward. We work with your team to ensure accuracy and that the content reflects your real expertise." },
+  { q: "Do you write the content?", a: "Yes, content optimisation and production are included from the Momentum package upward. We work with your team to ensure accuracy and that the content reflects your real expertise." },
   { q: "Will you need access to our website?", a: "Ideally, yes: editor access to your CMS, plus Google Search Console and Google Analytics. Where you have a developer, we can provide clear specifications instead of making changes directly." },
 ];
 

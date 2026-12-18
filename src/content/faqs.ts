@@ -1,7 +1,7 @@
 export const homeFaqs = [
   {
     q: "What does OPERZAA actually do?",
-    a: "We help businesses get found, win customers and run more efficiently. Our main service is SEO and AI Search Optimization, so your business appears in Google and in AI assistants such as ChatGPT and Perplexity. We also provide paid media, sales and revenue operations, customer experience support, and AI automation.",
+    a: "We work toward three connected outcomes: visibility (being found in Google, Maps and AI assistants such as ChatGPT and Perplexity), growth (turning that attention into qualified pipeline and revenue) and operations (serving customers well and automating manual work). Four specialist divisions deliver them: Growth & Marketing, Sales & Revenue Operations, Customer Experience & Operations, and AI & Automation.",
   },
   {
     q: "Is OPERZAA a digital marketing agency?",
@@ -25,7 +25,7 @@ export const homeFaqs = [
   },
   {
     q: "How much do your services cost?",
-    a: "SEO and AI Search Optimization packages start at $499 per month, with Growth at $999 and Authority at $1,999. Sales, customer experience and automation services are scoped individually. Advertising spend and major website development are separate.",
+    a: "SEO and AI Search Optimization packages start at $499 per month, with Momentum at $999 and Authority at $1,999. Sales, customer experience and automation services are scoped individually. Advertising spend and major website development are separate.",
   },
   {
     q: "How do we get started?",

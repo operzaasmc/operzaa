@@ -161,10 +161,18 @@ export function Header() {
         <Link href={ctas.discovery.href} className="btn btn-primary btn-sm ml-auto hidden sm:inline-flex lg:ml-2">
           {ctas.discovery.label}
         </Link>
+        {/* Phones: a short label so the button fits beside the logo and menu toggle. */}
+        <Link
+          href={ctas.discovery.href}
+          className={`btn btn-primary ml-auto min-h-9 px-2.5 text-[13px] whitespace-nowrap min-[360px]:px-3 min-[360px]:text-[13.5px] sm:hidden ${mobileOpen ? "invisible" : ""}`}
+          tabIndex={mobileOpen ? -1 : undefined}
+        >
+          Book a call
+        </Link>
 
         <button
           type="button"
-          className="-mr-2 ml-auto flex size-11 items-center justify-center rounded text-ink sm:ml-0 lg:hidden"
+          className="-mr-2 ml-1 flex size-11 items-center justify-center rounded text-ink sm:ml-0 lg:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-menu"

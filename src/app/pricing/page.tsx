@@ -9,7 +9,7 @@ import { ctas } from "@/content/site";
 export const metadata = buildMetadata({
   title: "SEO & AI Search Optimization Pricing",
   description:
-    "Monthly SEO and AI Search Optimization packages: Visibility $499, Growth $999 and Authority $1,999. Custom pricing for complex requirements.",
+    "Monthly SEO and AI Search Optimization packages: Foundation $499, Momentum $999 and Authority $1,999. Custom pricing for complex requirements.",
   path: "/pricing/",
 });
 
@@ -91,7 +91,7 @@ export default function PricingPage() {
           <SectionHeading eyebrow="Compare packages" title="What each package covers." />
           <div className="mt-12 overflow-x-auto rounded-[var(--radius-card)] border border-line bg-white" data-reveal>
             <table className="w-full min-w-[760px] table-fixed border-collapse text-left">
-              <caption className="sr-only">Feature comparison of OPERZAA Visibility, Growth and Authority packages</caption>
+              <caption className="sr-only">Feature comparison of OPERZAA Foundation, Momentum and Authority packages</caption>
               <thead>
                 <tr className="border-b border-line">
                   <th scope="col" className="w-[34%] p-5 text-[14px] font-medium text-mist">Feature</th>
