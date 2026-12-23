@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AlertCircle, Loader2 } from "lucide-react";
-import { Checkbox, Field, Honeypot, Select, TextArea, TextInput } from "./Fields";
+import { Checkbox, Field, Honeypot, Select, SendingNotice, TextArea, TextInput } from "./Fields";
 import { useLeadSubmit } from "./useLeadSubmit";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
@@ -39,7 +39,7 @@ const fieldOrder = (errs: Errors) => ORDER.filter((k) => errs[k]);
 export function AssessmentForm() {
   const [values, setValues] = useState<Values>(initialValues);
   const [honeypot, setHoneypot] = useState("");
-  const { status, errors, message, submit, revalidate } = useLeadSubmit<Values>({
+  const { status, slow, errors, message, submit, revalidate } = useLeadSubmit<Values>({
     type: "assessment",
     validate,
     fieldOrder,
@@ -194,6 +194,7 @@ export function AssessmentForm() {
           "Request My Free Visibility Assessment"
         )}
       </Button>
+      <SendingNotice sending={status === "submitting"} slow={slow} label="Sending your request" />
       <p className="text-center text-[13px] text-slate-500">Free, with no obligation. Reviewed by our team, not an automated report.</p>
     </form>
   );

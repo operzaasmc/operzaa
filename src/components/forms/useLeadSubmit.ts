@@ -10,6 +10,9 @@ import type { Errors } from "@/lib/validation";
 
 export type SubmitStatus = "idle" | "submitting" | "error";
 
+/** How long a send may take before the form tells the visitor it is still working. */
+const SLOW_AFTER_MS = 6000;
+
 /**
  * Shared submit logic for lead forms: client validation, focus management,
  * JSON POST, delivery, server-side validation errors and network failures.
@@ -33,7 +36,17 @@ export function useLeadSubmit<T extends Record<string, unknown>>({
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState("");
+  const [slow, setSlow] = useState(false);
   const startedAt = useRef<number>(Date.now());
+
+  useEffect(() => {
+    if (status !== "submitting") return;
+    const timer = setTimeout(() => setSlow(true), SLOW_AFTER_MS);
+    return () => {
+      clearTimeout(timer);
+      setSlow(false);
+    };
+  }, [status]);
 
   const focusFirst = useCallback(
     (errs: Errors) => {
@@ -127,5 +140,5 @@ export function useLeadSubmit<T extends Record<string, unknown>>({
     [validate],
   );
 
-  return { status, errors, message, submit, revalidate };
+  return { status, slow, errors, message, submit, revalidate };
 }

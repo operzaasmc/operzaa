@@ -18,7 +18,12 @@ The services from the live operzaa.com were carried over, then tested on the pro
 | Forms in the browser | Contact and assessment, with FormSubmit's reply simulated | Success goes to `/thank-you/` and reports one lead. Failure shows an honest message and keeps what was typed. Opening `/thank-you/` directly counts nothing |
 | Consent and Tag Manager | `GTM-ML9MT3TP` on a local test address, with GA4 sending turned off | Loads after interaction with everything denied and no cookies. Accept, reject, reopen and remember all work. Withdrawing deletes the `_ga` cookies |
 
-**Not tested:** a real FormSubmit email (it would land in the live inbox), GA4 receiving data, the Global Privacy Control path in a browser that sends the signal, and everything under "Not tested" below.
+**After publishing, on operzaa.com:** one test through each form. FormSubmit accepted both without asking for activation, but took about 85 seconds each time because its server was slow to respond. As a result:
+
+- After 6 seconds, both forms now say they are still sending and ask the visitor to keep the page open.
+- The browser finishes sending if the visitor leaves. Tested against a slow local stand-in: leaving mid-send lost the enquiry before this change and delivered it after.
+
+**Not tested:** arrival of the FormSubmit emails in the inbox, GA4 receiving data, the Global Privacy Control path in a browser that sends the signal, and everything under "Not tested" below.
 
 ## First pass, 2026-12-17
 

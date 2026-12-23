@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AlertCircle, Loader2 } from "lucide-react";
 import Link from "next/link";
-import { Checkbox, CheckboxChips, Field, Honeypot, Select, TextArea, TextInput } from "./Fields";
+import { Checkbox, CheckboxChips, Field, Honeypot, Select, SendingNotice, TextArea, TextInput } from "./Fields";
 import { useLeadSubmit } from "./useLeadSubmit";
 import { REQUEST_CALL_EVENT } from "./RequestCallButton";
 import { Button } from "@/components/ui/Button";
@@ -55,7 +55,7 @@ const fieldOrder = (errs: Errors) =>
 export function ContactForm() {
   const [values, setValues] = useState<Values>(initialValues);
   const [honeypot, setHoneypot] = useState("");
-  const { status, errors, message, submit, revalidate } = useLeadSubmit<Values>({
+  const { status, slow, errors, message, submit, revalidate } = useLeadSubmit<Values>({
     type: "contact",
     validate,
     fieldOrder,
@@ -258,9 +258,7 @@ export function ContactForm() {
           <span className="text-accent-700">*</span> Required fields
         </p>
       </div>
-      <p aria-live="polite" className="sr-only">
-        {status === "submitting" ? "Sending your enquiry" : ""}
-      </p>
+      <SendingNotice sending={status === "submitting"} slow={slow} label="Sending your enquiry" />
     </form>
   );
 }

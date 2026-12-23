@@ -243,6 +243,18 @@ export function CheckboxChips({
   );
 }
 
+/** Announces that a form is sending, and becomes visible once that takes a while. */
+export function SendingNotice({ sending, slow, label }: { sending: boolean; slow: boolean; label: string }) {
+  return (
+    <p
+      role="status"
+      className={slow ? "rounded-lg border border-accent-200 bg-accent-50 p-4 text-sm leading-relaxed text-navy-950" : "sr-only"}
+    >
+      {slow ? "Still sending. This can take a minute or two, so please keep this page open." : sending ? label : ""}
+    </p>
+  );
+}
+
 /** Invisible honeypot field for basic spam protection. */
 export function Honeypot({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
