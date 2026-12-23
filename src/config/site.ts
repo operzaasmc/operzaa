@@ -27,11 +27,14 @@ export const siteConfig = {
   /** Primary international markets served. */
   markets: ["United Kingdom", "United States", "Canada", "Australia"],
 
-  /** Discovery-call booking URL (Calendly, Cal.com, HubSpot…). Empty = not connected. */
-  // Only a full https:// URL is embedded; anything else is ignored (shows the "not connected" state).
+  /**
+   * Booking calendar shown on /book-a-discovery-call/. Cal.com links use Cal.com's
+   * own embed; other providers are framed. NEXT_PUBLIC_BOOKING_URL can replace it
+   * with another full https:// URL.
+   */
   bookingUrl: /^https:\/\/[^\s]+$/i.test(process.env.NEXT_PUBLIC_BOOKING_URL?.trim() ?? "")
     ? process.env.NEXT_PUBLIC_BOOKING_URL!.trim()
-    : "",
+    : "https://cal.com/operzaa/discovery-call",
 
   /**
    * Google Tag Manager container. GA4 runs inside it. See components/analytics.

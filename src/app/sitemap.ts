@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: ROUTES.services, priority: 0.9, freq: "monthly" },
     { path: ROUTES.pricing, priority: 0.9, freq: "monthly" },
     { path: ROUTES.assessment, priority: 0.9, freq: "monthly" },
+    { path: ROUTES.bookCall, priority: 0.8, freq: "yearly" },
     { path: ROUTES.contact, priority: 0.8, freq: "yearly" },
     { path: ROUTES.about, priority: 0.7, freq: "yearly" },
     { path: ROUTES.industries, priority: 0.7, freq: "monthly" },

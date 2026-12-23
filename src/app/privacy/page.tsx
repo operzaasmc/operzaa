@@ -34,6 +34,9 @@ export default function PrivacyPage() {
         them only to pass them on to us.
       </p>
       <p>
+        If you book a discovery call, the booking calendar is provided by Cal.com. It receives what you enter (your name, email
+        address, notes, any guests you add and the time you choose) and processes it on our behalf to schedule the call.
+      </p>      <p>
         With your consent, we also collect anonymous usage data, such as pages viewed, how you arrived on the site and your general
         location and device type, to understand how the site is used and improve it.
       </p>
@@ -63,7 +66,15 @@ export default function PrivacyPage() {
         </a>
         .
       </p>
-
+      <p>
+        The calendar on our <Link href={ROUTES.bookCall}>booking page</Link> loads from Cal.com when you open that page. Cal.com
+        then receives technical details such as your IP address, and uses cookies it needs for security and to handle your
+        booking. See{" "}
+        <a href="https://cal.com/privacy" target="_blank" rel="noopener noreferrer">
+          Cal.com&apos;s Privacy Policy
+        </a>
+        .
+      </p>
       <h2 id="how-we-use-it">How we use it</h2>
       <p>
         We use contact information to reply to your enquiry, prepare any assessment you request and, if you become a client, to

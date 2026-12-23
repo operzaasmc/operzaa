@@ -58,7 +58,7 @@ The build passed TypeScript. Every issue found was fixed and re-tested on the pr
 | 7 | **Small tap targets.** "Arrow" text links and breadcrumb links were 20–21 px tall. | Hit areas enlarged to 30–33 px. The extra padding is offset with negative margin, so the layout doesn't move. | Sweep, 0 small targets |
 | 8 | **No error pages for runtime failures.** | Added `src/app/error.tsx` (branded, with Try again, Back to home and Contact us; header and footer stay) and `src/app/global-error.tsx` (self-contained fallback if the root layout fails). | A temporary failing route returned HTTP 500 with the new page. The route was then deleted |
 | 9 | **Headers.** `Permissions-Policy` used the deprecated `interest-cohort`, and there was no CSP or HSTS. | Switched to `browsing-topics=()`. Added a narrow CSP that blocks framing by other sites, plugins, `<base>` hijacking and cross-origin form posts, but doesn't restrict scripts or the booking embed. Added HSTS (1 year, without subdomains). | Response headers, plus no CSP errors in the console on any page |
-| 10 | **Booking URL.** Any value would be embedded, including a URL without `https://`, which would break. | Only full `https://` URLs are embedded. Anything else shows the "not connected" state. | Code and typecheck. The embed itself still needs a real URL to test |
+| 10 | **Booking URL.** Any value would be embedded, including a URL without `https://`, which would break. | Only full `https://` URLs are embedded. Anything else shows the "not connected" state. | Code and typecheck. The Cal.com calendar was tested later, see "Booking calendar" below |
 | 11 | **Missing domain went unnoticed.** Building without `NEXT_PUBLIC_SITE_URL` silently used the placeholder domain. | `next build` now prints one clear warning. | Build output |
 | 12 | **Desktop dropdowns, mouse** (found 2026-12-18, after the first report). Moving onto Services or Industries opened the menu, so the usual click straight after shut it again. Tapping on a large tablet is likely affected the same way. The first pass tested hover and click separately and missed this. | A click on a menu the pointer has just opened keeps it open, and the next click closes it. Keyboard toggling is unchanged. (`Header.tsx`) | Real pointer hover then click, plus keyboard, on the production build |
 
@@ -86,7 +86,7 @@ The build passed TypeScript. Every issue found was fixed and re-tested on the pr
 
 - **Resend email delivery:** needs a Resend API key and a verified sending domain. The code path has not run.
 - **A real webhook service** (Zapier, Make, a CRM): tested only against a local stand-in receiver. Send one real test lead after connecting.
-- **Booking embed:** no booking URL was supplied, so only the "not connected" state was tested.
+- **Booking calendar (Cal.com):** tested up to the booking form on desktop and mobile sizes, leaving the page and coming back, and the message shown when Cal.com can't load. No real booking was made, so confirmation emails and the calendar entry are untested.
 - **Browsers and devices:** a Chromium-based browser with emulated viewports only. Safari (especially on iOS), Firefox and real phones were not tested.
 - **Screen readers:** keyboard behaviour and ARIA were tested; announcements in NVDA, JAWS or VoiceOver were not.
 - **Error page actions:** the "Try again" button wasn't clicked. `global-error.tsx` was built and typechecked but not triggered, since that needs the root layout itself to fail.
@@ -104,7 +104,7 @@ The build passed TypeScript. Every issue found was fixed and re-tested on the pr
 
 | Feature | What's needed | Current state |
 | --- | --- | --- |
-| Online booking | `NEXT_PUBLIC_BOOKING_URL` (Calendly, Cal.com or HubSpot Meetings, `https://`) | A labelled notice. Visitors request a call with the form |
+| Online booking | Nothing. `bookingUrl` in `src/config/site.ts` holds the link | Connected to Cal.com (`operzaa/discovery-call`). The form is the alternative |
 | Social profiles | URLs in `social` in `src/config/site.ts` (they become `sameAs` in the schema) | Empty |
 | Rate limiting on Vercel | A firewall rule for `/api/contact/` and `/api/assessment/` | The built-in limit is per server instance only |
 | Error monitoring | For example a Sentry DSN, logging from `error.tsx` | Errors go to the browser console and server logs only |
@@ -113,7 +113,7 @@ The build passed TypeScript. Every issue found was fixed and re-tested on the pr
 ## Placeholders visitors currently see
 
 - **Home page:** a labelled note that case studies and testimonials will be published once clients approve them.
-- **Contact page:** a labelled note that picking a time online isn't available yet.
+- **Contact page:** calls are requested through the form there. The live booking calendar is on `/book-a-discovery-call/`.
 - **Insights:** three articles marked Draft. They are `noindex` and excluded from the sitemap.
 
 Left off the page until supplied: phone number, office address and leadership profiles.

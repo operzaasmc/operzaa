@@ -47,7 +47,7 @@ The four divisions deliver those outcomes. SEO & AI Search Optimization is the l
 | Insights articles and categories | `src/content/insights.ts` |
 | Case studies and testimonials (empty until real) | `src/components/sections/Proof.tsx` |
 
-Nothing is invented. Case studies, testimonials and the online calendar show a labelled **placeholder** until they're real. An empty phone number, address or leadership list is simply left off the page.
+Nothing is invented. Case studies and testimonials show a labelled **placeholder** until they're real. An empty phone number, address or leadership list is simply left off the page.
 
 **Publishing an article:** in `src/content/insights.ts`, set `status: "published"`, add `publishedAt` (YYYY-MM-DD), replace the editor notes, and use a real named author if you have one. Published articles are indexed, added to the sitemap and given BlogPosting schema. Drafts are labelled, noindex and kept out of the sitemap, and their editor notes only show in development. The first article in the list is the featured one.
 
@@ -106,7 +106,7 @@ All optional. See `.env.example` for notes.
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Only for a copy on another address. The default is `https://operzaa.com`. |
-| `NEXT_PUBLIC_BOOKING_URL` | Calendly, Cal.com or HubSpot booking link (full `https://` URL), embedded on `/contact/#book-a-call`. |
+| `NEXT_PUBLIC_BOOKING_URL` | Replaces the booking calendar on `/book-a-discovery-call/` with another full `https://` link. The default is `https://cal.com/operzaa/discovery-call` (`bookingUrl` in `src/config/site.ts`). |
 | `LEAD_WEBHOOK_URL` | Sends each submission as JSON to Zapier, Make, n8n, a CRM or your API instead of FormSubmit. |
 | `RESEND_API_KEY`, `LEAD_NOTIFICATION_EMAIL`, `LEAD_FROM_EMAIL` | Emails each submission through Resend instead of FormSubmit. The sending domain must be verified. |
 
@@ -137,7 +137,7 @@ Put it behind HTTPS (for example Nginx or Caddy). A static export isn't possible
 ## Still to add
 
 - [ ] Send one real test through each form after publishing, and activate FormSubmit if it asks.
-- [ ] Booking URL (`NEXT_PUBLIC_BOOKING_URL`).
+- [ ] Make one real test booking on the live `/book-a-discovery-call/` page, then cancel it in Cal.com.
 - [ ] Phone number and address, if you want them public (`src/config/site.ts`).
 - [ ] Leadership names, roles and bios (`src/app/about/page.tsx`).
 - [ ] Real case studies and testimonials, with client permission, in `Proof.tsx`.

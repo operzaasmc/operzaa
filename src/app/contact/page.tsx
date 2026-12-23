@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Clock, Globe2, Mail, MapPin, Phone, ScanSearch } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { BookingEmbed } from "@/components/forms/BookingEmbed";
+import { RequestCallPanel } from "@/components/forms/RequestCallPanel";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { ROUTES } from "@/content/navigation";
@@ -137,7 +137,7 @@ export default function ContactPage() {
       </section>
 
       <Section id="book-a-call" tone="sand" aria-label="Book a discovery call">
-        <BookingEmbed />
+        <RequestCallPanel />
       </Section>
     </>
   );

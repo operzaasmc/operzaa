@@ -7,7 +7,7 @@ export const ROUTES = {
   about: "/about",
   insights: "/insights",
   contact: "/contact",
-  bookCall: "/contact#book-a-call",
+  bookCall: "/book-a-discovery-call",
   assessment: "/free-visibility-assessment",
   privacy: "/privacy",
   terms: "/terms",
