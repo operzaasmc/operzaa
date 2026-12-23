@@ -1,289 +1,546 @@
-import type { LucideIcon } from "lucide-react";
 import {
-  Bot,
-  Headset,
-  LineChart,
-  Search,
-  Target,
-  Workflow,
-  Sparkles,
-  Wrench,
-  MapPin,
-  KeyRound,
-  FileText,
-  Gauge,
-  Newspaper,
-  Share2,
-  MousePointerClick,
-  Megaphone,
-  Users,
-  CalendarCheck,
-  Database,
-  GitBranch,
   BarChart3,
-  Mail,
-  MessagesSquare,
-  Rocket,
-  HeartHandshake,
-  Repeat,
+  CalendarCheck,
   ClipboardList,
-  Building2,
+  Cpu,
+  Database,
   Filter,
-  RefreshCcw,
-  FileBarChart,
-  Cog,
+  Gauge,
+  GitBranch,
+  Headphones,
+  HeartHandshake,
+  Inbox,
+  KeyRound,
+  Layers,
+  LifeBuoy,
+  LineChart,
+  MapPin,
+  Megaphone,
+  MessageSquare,
+  MessagesSquare,
+  MousePointerClick,
+  Newspaper,
+  PenLine,
+  Radar,
+  RefreshCw,
+  Repeat,
+  Rocket,
+  Search,
+  Settings2,
+  Share2,
+  Sparkles,
+  Target,
+  TrendingUp,
+  UserCheck,
+  Users,
+  Workflow,
+  Wrench,
 } from "lucide-react";
+import type { Division } from "./types";
 
-export type ServiceItem = { name: string; description: string; icon: LucideIcon };
-export type Faq = { q: string; a: string };
-
-export type Division = {
-  slug: string;
-  number: string;
-  name: string;
-  shortName: string;
-  icon: LucideIcon;
-  /** One line used on cards. */
-  summary: string;
-  /** Used in hero + meta. */
-  headline: string;
-  intro: string;
-  metaTitle: string;
-  metaDescription: string;
-  status?: string;
-  problems: string[];
-  services: ServiceItem[];
-  outcomes: { title: string; body: string }[];
-  approach: { title: string; body: string }[];
-  fit: string[];
-  faqs: Faq[];
-};
+export const SEO_PAGE_HREF = "/services/seo-ai-search-optimization";
 
 export const divisions: Division[] = [
+  /* ───────────────────────── 01 GROWTH & MARKETING ───────────────────────── */
   {
+    drives: ["visibility", "growth"],
     slug: "growth-marketing",
+    href: "/services/growth-marketing",
     number: "01",
     name: "Growth & Marketing",
-    shortName: "Growth & Marketing",
-    icon: LineChart,
+    icon: TrendingUp,
+    tagline: "Build visibility and demand across search, AI answers and digital channels.",
     summary:
-      "SEO, AI Search Optimization, paid media and conversion work that turns search demand into qualified enquiries.",
-    headline: "Be the business buyers find, trust and contact first.",
-    intro:
-      "Most buying journeys now start with a search, whether that is Google, Maps, or an AI assistant such as ChatGPT or Perplexity. Our Growth & Marketing division makes sure your business shows up in those moments, explains itself clearly, and gives the right visitors a reason to get in touch.",
-    metaTitle: "Growth & Marketing Services: SEO, AI Search, Paid Media",
-    metaDescription:
-      "SEO, AI Search Optimization (GEO/AEO), technical and local SEO, content, digital PR, Google Ads, Meta Ads and CRO from OPERZAA, built around qualified leads.",
-    status: "Primary focus",
-    problems: [
-      "Your website gets traffic, but very few visitors become enquiries.",
-      "Competitors appear above you in Google and in AI-generated answers.",
-      "You publish content, but cannot tell whether it brings in customers.",
-      "Paid ads spend steadily without a clear cost per qualified lead.",
-    ],
+      "SEO, AI Search Optimization, paid media and conversion work, planned as one system so every channel supports the same commercial goal.",
+    meta: {
+      title: "Growth & Marketing — SEO, AI Search, Ads & CRO",
+      description:
+        "OPERZAA's Growth & Marketing division combines SEO, AI search optimization, paid media, content and CRO to attract qualified customers.",
+    },
+    hero: {
+      title: "Visibility that turns into qualified enquiries",
+      lead: "We help businesses become easier to find on Google, easier to recommend in AI-generated answers, and easier to choose once a buyer lands on their website.",
+    },
+    intro: {
+      heading: "One growth plan, not a collection of disconnected channels",
+      body: [
+        "Most businesses don't have a traffic problem or a conversion problem in isolation. They have a system problem: search, content, advertising and the website are managed separately, so no one can say which activity is producing revenue.",
+        "Our Growth & Marketing division starts with search, because that is where buyers with real intent look for answers. We build strong organic foundations through SEO and AI Search Optimization, then add paid media and conversion work where it accelerates results, all measured against the same business objectives.",
+      ],
+    },
     services: [
-      { name: "Search Engine Optimization", description: "A structured SEO programme covering technical health, on-page relevance, content and authority, prioritised by commercial impact.", icon: Search },
-      { name: "AI Search Optimization (GEO/AEO)", description: "Making your brand easier for AI assistants and answer engines to understand, trust and reference when buyers ask questions.", icon: Sparkles },
-      { name: "Technical SEO", description: "Crawlability, indexation, site speed, Core Web Vitals, structured data and site architecture fixed at the root.", icon: Wrench },
-      { name: "Local SEO", description: "Google Business Profile, local landing pages, citations and reviews strategy for businesses that win customers by location.", icon: MapPin },
-      { name: "Keyword research", description: "Mapping the searches and questions your buyers actually use, grouped by intent and tied to the pages that should rank.", icon: KeyRound },
-      { name: "Content strategy", description: "A content plan built around buyer questions, topical authority and conversion, not volume for its own sake.", icon: FileText },
-      { name: "Website optimization", description: "Page structure, messaging, internal linking and performance improvements that help search engines and people alike.", icon: Gauge },
-      { name: "Digital PR & authority building", description: "Earning genuine mentions and links from relevant publications, partners and industry sources.", icon: Newspaper },
-      { name: "Social media marketing", description: "Channel strategy and consistent publishing that supports brand recognition and demand, especially on LinkedIn for B2B.", icon: Share2 },
-      { name: "Google Ads", description: "Search and Performance Max campaigns structured around qualified leads, with clean conversion tracking.", icon: MousePointerClick },
-      { name: "Meta Ads", description: "Facebook and Instagram campaigns for awareness, retargeting and lead generation, tested methodically.", icon: Megaphone },
-      { name: "Conversion rate optimization", description: "Analysing how visitors behave and testing changes to forms, offers and pages so more of them get in touch.", icon: Target },
+      {
+        name: "Search Engine Optimization (SEO)",
+        description:
+          "Improve how your website ranks for the searches your buyers actually make, through technical, content and authority work.",
+        icon: Search,
+        href: SEO_PAGE_HREF,
+      },
+      {
+        name: "AI Search Optimization (GEO / AEO)",
+        description:
+          "Make your business easier for AI assistants such as ChatGPT, Perplexity and Google's AI features to understand, trust and reference.",
+        icon: Sparkles,
+        href: SEO_PAGE_HREF,
+      },
+      {
+        name: "Content Strategy",
+        description:
+          "Plan and produce content that answers real buyer questions and supports both search visibility and sales conversations.",
+        icon: PenLine,
+      },
+      {
+        name: "Social Media Marketing",
+        description:
+          "Plan and publish social content that keeps your brand visible and credible with the audiences that influence buying decisions.",
+        icon: Share2,
+      },
+      {
+        name: "Conversion Rate Optimization",
+        description:
+          "Test and improve landing pages, forms and calls to action so more of the traffic you already have becomes enquiries.",
+        icon: MousePointerClick,
+      },
+      {
+        name: "Google Ads",
+        description:
+          "Search and Performance Max campaigns built around qualified leads rather than clicks, with transparent cost tracking.",
+        icon: Target,
+      },
+      {
+        name: "Meta Ads",
+        description:
+          "Facebook and Instagram campaigns for awareness, retargeting and lead generation, measured against business outcomes.",
+        icon: Megaphone,
+      },
+      {
+        name: "Website Optimization",
+        description:
+          "Improve page structure, messaging, speed and usability so visitors understand your offer quickly and know what to do next.",
+        icon: Gauge,
+      },
+      {
+        name: "Digital PR & Authority Building",
+        description:
+          "Earn relevant mentions and links from reputable publications that build your brand's credibility with people and algorithms.",
+        icon: Newspaper,
+      },
+      {
+        name: "Technical SEO",
+        description:
+          "Resolve crawl, indexing, speed, mobile and structured data issues that stop search engines reading your site properly.",
+        icon: Wrench,
+      },
+      {
+        name: "Local SEO",
+        description:
+          "Strengthen your Google Business Profile, local citations and location pages so nearby customers can find and choose you.",
+        icon: MapPin,
+      },
+      {
+        name: "Keyword Research",
+        description:
+          "Identify the terms and questions that signal buying intent in your market, prioritized by commercial value and difficulty.",
+        icon: KeyRound,
+      },
     ],
     outcomes: [
-      { title: "More qualified visibility", body: "Appear for the searches and questions that signal buying intent, not just broad traffic." },
-      { title: "Clearer attribution", body: "Know which channels, pages and keywords produce enquiries, with tracking you can rely on." },
-      { title: "Compounding assets", body: "Content, authority and technical foundations that keep working after the campaign month ends." },
+      {
+        title: "Stronger organic visibility",
+        description: "Better coverage of the searches that matter to your pipeline, built on a technically sound website.",
+      },
+      {
+        title: "Presence in AI-generated answers",
+        description: "Clearer signals that help AI search platforms understand what you do and when you are relevant.",
+      },
+      {
+        title: "More enquiries from existing traffic",
+        description: "Pages and journeys designed to convert, so growth doesn't depend on buying more clicks.",
+      },
+      {
+        title: "Clear attribution",
+        description: "Reporting that connects activity to leads and revenue, so budget decisions are based on evidence.",
+      },
     ],
     approach: [
-      { title: "Audit and baseline", body: "We review your site, search visibility, AI search presence, analytics and competitors to establish where you stand." },
-      { title: "Prioritised roadmap", body: "We agree a plan ordered by likely commercial impact and effort, so the first months focus on what matters most." },
-      { title: "Implementation", body: "Our team does the work: technical fixes, content, optimisation, campaigns and outreach." },
-      { title: "Measure and refine", body: "Monthly reporting on rankings, AI visibility, traffic quality and leads, with the plan adjusted to what the data shows." },
+      { title: "Audit", description: "We review your website, search presence, competitors and current marketing data." },
+      { title: "Prioritize", description: "We agree the opportunities with the highest commercial value and a realistic sequence." },
+      { title: "Execute", description: "We implement technical fixes, content, campaigns and conversion improvements." },
+      { title: "Measure & refine", description: "Monthly reporting shows what moved, what didn't, and what we'll change next." },
     ],
-    fit: [
-      "SMBs that rely on Google and local search to win customers",
-      "SaaS and technology companies building organic demand",
-      "Professional service firms competing on trust and expertise",
-      "Established companies whose digital presence has fallen behind",
+    idealFor: [
+      "Businesses that rely on being found by buyers actively searching for a solution",
+      "Companies spending on ads without a strong organic foundation",
+      "Teams that need one accountable partner across search, content and paid media",
+      "Businesses entering or expanding in the UK, US, Canadian or Australian markets",
     ],
+    relatedIndustries: ["saas-technology", "professional-services", "real-estate-property", "ecommerce"],
     faqs: [
-      { q: "Do you guarantee first-page rankings?", a: "No. Nobody controls Google's or an AI platform's results, and anyone who guarantees rankings is either taking shortcuts that put your site at risk or measuring something meaningless. We commit to the work, the methodology and transparent reporting." },
-      { q: "Do you manage ad spend as well as SEO?", a: "Yes, we can manage Google Ads and Meta Ads alongside SEO. Advertising spend is paid directly to the platforms and is separate from our management fee." },
-      { q: "Can you work with our existing website platform?", a: "In most cases, yes. We regularly work with WordPress, Webflow, Shopify, Wix, Squarespace and custom-built sites. If a platform limits what is possible, we will tell you early." },
+      {
+        question: "Do you guarantee first-page rankings?",
+        answer:
+          "No. No one can legitimately guarantee rankings or AI citations, because search engines and AI platforms control their own results. We commit to doing the right work well, explaining what we are doing and why, and reporting honestly on progress.",
+      },
+      {
+        question: "Should we start with SEO or paid ads?",
+        answer:
+          "It depends on your timeline and market. Paid ads can generate demand quickly, while SEO and AI Search Optimization build visibility that compounds over time. Many businesses benefit from both; we'll recommend a balance after reviewing your situation.",
+      },
+      {
+        question: "Is advertising spend included in your fees?",
+        answer:
+          "No. Advertising spend is paid directly to the platforms (such as Google or Meta) and is always separate from our management fees.",
+      },
     ],
+    cta: {
+      title: "See where your visibility stands today",
+      body: "Request a free visibility assessment and we'll review your technical health, search presence and AI search visibility.",
+    },
+    enquiryKey: "growth-marketing",
   },
+
+  /* ───────────────────────── 02 SALES & REVENUE OPERATIONS ───────────────────────── */
   {
+    drives: ["growth"],
     slug: "sales-revenue-operations",
+    href: "/services/sales-revenue-operations",
     number: "02",
     name: "Sales & Revenue Operations",
-    shortName: "Sales & RevOps",
-    icon: Target,
+    icon: LineChart,
+    tagline: "Turn interest into pipeline, and pipeline into revenue.",
     summary:
-      "Lead generation, SDR support, appointment setting and CRM operations that turn interest into booked meetings and revenue.",
-    headline: "Turn more of your opportunities into revenue.",
-    intro:
-      "Visibility creates opportunities. Revenue depends on what happens next. Our Sales & Revenue Operations division supports businesses that need more consistent outbound activity, faster follow-up and a pipeline they can trust.",
-    metaTitle: "Sales & Revenue Operations: Lead Generation, SDR, CRM",
-    metaDescription:
-      "B2B lead generation, SDR outsourcing, appointment setting, CRM and pipeline management, and revenue operations from OPERZAA for growing businesses.",
-    problems: [
-      "Leads arrive but follow-up is slow or inconsistent.",
-      "Your pipeline lives in spreadsheets, inboxes and people's heads.",
-      "Outbound prospecting stops whenever the team gets busy.",
-      "You cannot see where deals stall or why they are lost.",
-    ],
+      "Lead generation, SDR support, appointment setting and CRM management for businesses that need more consistent follow-up and a clearer pipeline.",
+    meta: {
+      title: "Sales & Revenue Operations — Lead Gen, SDR & CRM",
+      description:
+        "OPERZAA supports B2B lead generation, SDR outsourcing, appointment setting, CRM management and revenue operations to turn opportunities into revenue.",
+    },
+    hero: {
+      title: "A sales engine that follows through",
+      lead: "Marketing can create opportunities, but revenue depends on what happens next. We help businesses build the prospecting, follow-up and pipeline discipline that turns interest into booked meetings and closed deals.",
+    },
+    intro: {
+      heading: "When opportunities go missing between marketing and sales",
+      body: [
+        "Leads arrive but aren't followed up fast enough. Prospecting happens in bursts when someone has time. The CRM is out of date, so forecasts are guesswork. These are operational problems, and they quietly cap growth for many otherwise healthy businesses.",
+        "Our Sales & Revenue Operations division gives you the people, process and systems to handle the work consistently, whether you need dedicated SDR capacity, cleaner CRM data or a better-defined sales process.",
+      ],
+    },
     services: [
-      { name: "B2B lead generation", description: "Building targeted prospect lists around your ideal customer profile and reaching them with relevant, personalised outreach.", icon: Users },
-      { name: "SDR outsourcing", description: "Trained sales development representatives who work as an extension of your team, using your messaging and tools.", icon: Headset },
-      { name: "Appointment setting", description: "Qualifying prospects and booking meetings directly into your calendar, so your closers spend time on real conversations.", icon: CalendarCheck },
-      { name: "Sales development", description: "Designing sequences, scripts and qualification criteria that improve the quality of opportunities, not just the count.", icon: Rocket },
-      { name: "CRM management", description: "Clean data, sensible pipeline stages, consistent records and dashboards in HubSpot, Salesforce, Pipedrive or Zoho.", icon: Database },
-      { name: "Sales pipeline management", description: "Keeping deals moving with clear next steps, follow-up discipline and visibility on what is likely to close.", icon: GitBranch },
-      { name: "Revenue operations", description: "Aligning marketing, sales and customer data so the whole revenue process is measured and managed as one system.", icon: BarChart3 },
-      { name: "Sales process optimization", description: "Mapping your current process, finding where opportunities leak and fixing the handoffs.", icon: Filter },
+      {
+        name: "B2B Lead Generation",
+        description: "Research and build targeted prospect lists around your ideal customer profile, with verified contact data.",
+        icon: Filter,
+      },
+      {
+        name: "SDR Outsourcing",
+        description: "Dedicated sales development support for outbound prospecting and inbound lead follow-up, aligned to your playbook.",
+        icon: Users,
+      },
+      {
+        name: "Appointment Setting",
+        description: "Qualify prospects and book meetings directly into your sales team's calendars.",
+        icon: CalendarCheck,
+      },
+      {
+        name: "Sales Development",
+        description: "Multi-channel outreach sequences across email, phone and LinkedIn, written for your market and audience.",
+        icon: MessagesSquare,
+      },
+      {
+        name: "CRM Management",
+        description: "Keep your CRM accurate and useful: data hygiene, deduplication, field structure, pipeline stages and user adoption.",
+        icon: Database,
+      },
+      {
+        name: "Sales Pipeline Management",
+        description: "Track deal progress, flag stalled opportunities and keep follow-ups on schedule so nothing slips through.",
+        icon: GitBranch,
+      },
+      {
+        name: "Revenue Operations",
+        description: "Align marketing, sales and customer data so the whole revenue process can be measured and improved.",
+        icon: BarChart3,
+      },
+      {
+        name: "Sales Process Optimization",
+        description: "Map your current sales process, identify where deals stall, and introduce clearer stages, scripts and handoffs.",
+        icon: Settings2,
+      },
     ],
     outcomes: [
-      { title: "Faster response", body: "Enquiries and prospects followed up quickly and consistently." },
-      { title: "A pipeline you can trust", body: "Accurate CRM data and stages that reflect what is really happening." },
-      { title: "Predictable activity", body: "Outbound work that continues every week, not only when the team has spare time." },
+      { title: "Consistent prospecting", description: "Outbound activity that happens every week, not only when the team has spare time." },
+      { title: "Faster lead response", description: "Inbound enquiries followed up promptly while buying intent is still high." },
+      { title: "A reliable pipeline", description: "CRM data your leadership can actually use for forecasting and decisions." },
+      { title: "More selling time", description: "Your closers spend their time in sales conversations rather than on admin and research." },
     ],
     approach: [
-      { title: "Discovery", body: "We learn your offer, ideal customer, sales cycle and current tools." },
-      { title: "Design", body: "We define targeting, messaging, qualification criteria and the CRM process." },
-      { title: "Launch", body: "Outreach, follow-up and pipeline management begin inside your systems." },
-      { title: "Review", body: "Weekly and monthly reviews of activity, conversion and pipeline quality." },
+      { title: "Understand", description: "We learn your ideal customer, offer, sales cycle and current tools." },
+      { title: "Design", description: "We define targeting, messaging, qualification criteria and handoff rules with you." },
+      { title: "Operate", description: "Our team runs the agreed activity inside your systems, following your playbook." },
+      { title: "Report & improve", description: "Regular reviews of activity, conversion between stages and pipeline quality." },
     ],
-    fit: [
-      "B2B companies with a proven offer that need more sales conversations",
-      "Founders still doing most of the selling themselves",
-      "Teams whose CRM has become unreliable",
-      "Businesses adding a new market such as the UK or US",
+    idealFor: [
+      "B2B companies with a proven offer that need more qualified meetings",
+      "Founders who are still doing all prospecting and follow-up themselves",
+      "Sales teams held back by an unreliable or under-used CRM",
+      "Businesses expanding into new international markets",
     ],
+    relatedIndustries: ["saas-technology", "professional-services", "real-estate-property"],
     faqs: [
-      { q: "Do your SDRs work in our CRM?", a: "Yes. We prefer to work inside your existing CRM and email tools so that data, history and ownership stay with you." },
-      { q: "Which markets can you prospect into?", a: "We focus on the United Kingdom, United States, Canada and Australia, with outreach aligned to those business hours. We follow the outreach and data-protection rules that apply in each market." },
-      { q: "How are engagements priced?", a: "Sales and revenue operations engagements are scoped individually, based on volume, coverage and complexity. Book a discovery call and we will put together a proposal." },
+      {
+        question: "Do you work inside our CRM and tools?",
+        answer:
+          "Yes. We prefer to work inside your existing CRM and communication tools so data stays with you and your team has full visibility.",
+      },
+      {
+        question: "Can you represent our brand in outreach?",
+        answer:
+          "Yes. Messaging, tone and qualification criteria are agreed with you before any outreach begins, and we follow applicable regulations such as UK GDPR, PECR and CAN-SPAM for the markets we contact.",
+      },
+      {
+        question: "Is this a fixed package?",
+        answer:
+          "No. Sales and revenue operations engagements are scoped around your goals, volume and sales cycle. We'll recommend a structure after a discovery call.",
+      },
     ],
+    cta: {
+      title: "Build a pipeline you can rely on",
+      body: "Tell us about your sales process and where opportunities are being lost. We'll suggest a practical place to start.",
+    },
+    enquiryKey: "sales-revenue-operations",
   },
+
+  /* ───────────────────────── 03 CUSTOMER EXPERIENCE & OPERATIONS ───────────────────────── */
   {
+    drives: ["operations"],
     slug: "customer-experience-operations",
+    href: "/services/customer-experience-operations",
     number: "03",
     name: "Customer Experience & Operations",
-    shortName: "CX & Operations",
     icon: HeartHandshake,
+    tagline: "Responsive support and dependable operations that keep customers and teams moving.",
     summary:
-      "Customer support, onboarding, success and back-office operations that keep customers happy and your team focused.",
-    headline: "Deliver a better customer experience without overloading your team.",
-    intro:
-      "Winning a customer is expensive. Keeping one well served is how growth compounds. Our Customer Experience & Operations division handles support, onboarding, success and back-office work with documented processes and clear quality standards.",
-    metaTitle: "Customer Experience & Operations Outsourcing",
-    metaDescription:
-      "Customer support outsourcing, email and live chat support, onboarding, customer success, retention and back-office BPO from OPERZAA.",
-    problems: [
-      "Support response times slip as the customer base grows.",
-      "New customers take too long to get value from your product or service.",
-      "Renewals and repeat purchases depend on goodwill rather than process.",
-      "Skilled staff spend hours on repetitive administrative tasks.",
-    ],
+      "Customer support, onboarding, customer success and back-office operations that improve retention and free your team to focus on growth.",
+    meta: {
+      title: "Customer Experience & Operations Outsourcing",
+      description:
+        "OPERZAA provides customer support outsourcing, email and live chat support, onboarding, customer success and back-office operations for growing businesses.",
+    },
+    hero: {
+      title: "Customer experience that protects the revenue you've won",
+      lead: "Growth means more customers to support, onboard and retain. We help businesses deliver responsive, consistent service and dependable back-office operations without overloading their core team.",
+    },
+    intro: {
+      heading: "Growth creates operational pressure",
+      body: [
+        "As a business grows, response times stretch, onboarding becomes inconsistent and routine operational tasks start consuming the people who should be improving the product or winning new clients.",
+        "Our Customer Experience & Operations division provides trained support and operations capacity that follows your processes, tone of voice and quality standards, so customers get a better experience and your team gets its time back.",
+      ],
+    },
     services: [
-      { name: "Customer support outsourcing", description: "A trained support team handling customer queries in your voice, to agreed response times and quality standards.", icon: Headset },
-      { name: "Email support", description: "Clear, accurate and timely email responses managed in your helpdesk.", icon: Mail },
-      { name: "Live chat support", description: "Real-time chat coverage during the hours your customers need it.", icon: MessagesSquare },
-      { name: "Customer onboarding", description: "Structured onboarding that helps new customers set up, adopt and see value sooner.", icon: Rocket },
-      { name: "Customer success", description: "Proactive check-ins, health monitoring and account support that reduce churn risk.", icon: HeartHandshake },
-      { name: "Customer retention", description: "Renewal, win-back and feedback programmes designed around why customers stay or leave.", icon: Repeat },
-      { name: "Back-office support", description: "Data entry, order processing, scheduling, document handling and other operational tasks.", icon: ClipboardList },
-      { name: "Business process outsourcing", description: "Taking ownership of defined business processes with documentation, QA and reporting.", icon: Building2 },
+      {
+        name: "Customer Support Outsourcing",
+        description: "Trained support capacity that follows your processes, tone of voice and service standards.",
+        icon: Headphones,
+      },
+      {
+        name: "Email Support",
+        description: "Accurate, well-written email responses handled within agreed service levels.",
+        icon: Inbox,
+      },
+      {
+        name: "Live Chat Support",
+        description: "Real-time chat support during the hours that matter to your customers' time zones.",
+        icon: MessageSquare,
+      },
+      {
+        name: "Customer Onboarding",
+        description: "Structured onboarding that helps new customers get set up correctly and see value sooner.",
+        icon: Rocket,
+      },
+      {
+        name: "Customer Success",
+        description: "Proactive check-ins, health monitoring and account support that strengthen long-term relationships.",
+        icon: UserCheck,
+      },
+      {
+        name: "Customer Retention",
+        description: "Identify at-risk accounts early and run retention and win-back processes before customers leave.",
+        icon: Repeat,
+      },
+      {
+        name: "Back-Office Support",
+        description: "Data entry, order processing, documentation, research and administrative work handled reliably.",
+        icon: ClipboardList,
+      },
+      {
+        name: "Business Process Outsourcing",
+        description: "Documented, repeatable operational processes run by our team with clear quality controls.",
+        icon: Layers,
+      },
     ],
     outcomes: [
-      { title: "Consistent service", body: "Documented processes and QA mean customers get the same standard every time." },
-      { title: "Coverage that flexes", body: "Support and operations capacity that adjusts as volume changes." },
-      { title: "Time back for your team", body: "Your specialists focus on the work only they can do." },
+      { title: "Faster response times", description: "Customers get answers sooner, across the channels and hours they use." },
+      { title: "Consistent service quality", description: "Documented processes and quality checks rather than ad-hoc responses." },
+      { title: "Better retention", description: "Proactive onboarding and success work that reduces avoidable churn." },
+      { title: "A more focused core team", description: "Routine work handled reliably so your people can focus on higher-value tasks." },
     ],
     approach: [
-      { title: "Process mapping", body: "We document how work is done today and agree standards, tone and response targets." },
-      { title: "Knowledge transfer", body: "We build playbooks and train the team on your product, policies and tools." },
-      { title: "Go live", body: "We start with a defined scope and expand as quality is proven." },
-      { title: "Quality and reporting", body: "Regular QA reviews and reporting on volume, response times and customer feedback." },
+      { title: "Map", description: "We document your current processes, tools, volumes and service expectations." },
+      { title: "Train", description: "Our team is trained on your product, policies and tone of voice before going live." },
+      { title: "Run", description: "We operate within agreed service levels, with clear escalation paths to your team." },
+      { title: "Review", description: "Regular quality reviews, customer feedback analysis and process improvements." },
     ],
-    fit: [
-      "SaaS companies scaling support and onboarding",
-      "E-commerce brands with seasonal peaks",
-      "Service businesses with growing administrative workloads",
-      "Companies extending support into UK, US or Australian hours",
+    idealFor: [
+      "Businesses whose support volume has outgrown the founding team",
+      "SaaS and e-commerce companies that need coverage across time zones",
+      "Teams losing customers through slow or inconsistent onboarding",
+      "Companies that want reliable back-office capacity without hiring locally",
     ],
+    relatedIndustries: ["saas-technology", "ecommerce", "healthcare-clinics", "hospitality-local-businesses"],
     faqs: [
-      { q: "Which helpdesk tools do you use?", a: "We work in the tools you already use, such as Zendesk, Freshdesk, Intercom, HubSpot Service Hub, Gorgias or Help Scout." },
-      { q: "How do you maintain quality?", a: "Every engagement has documented processes, response standards and regular QA reviews of real conversations, with findings shared in reporting." },
-      { q: "Can you combine human support with automation?", a: "Yes. Our AI & Automation division can add triage, suggested replies or self-service where it genuinely improves the experience, with people handling the conversations that need judgement." },
+      {
+        question: "Which time zones can you cover?",
+        answer:
+          "We serve clients in the UK, US, Canada and Australia. Coverage hours are agreed during scoping based on your customers' needs.",
+      },
+      {
+        question: "How do you handle sensitive customer data?",
+        answer:
+          "Access is limited to what the work requires, and we work inside your systems wherever possible. Data handling requirements, including any regulatory obligations in your sector, are agreed in writing before work starts.",
+      },
+      {
+        question: "Can we start with a small scope?",
+        answer:
+          "Yes. Many engagements start with one channel or process, such as email support or onboarding, and expand once quality and fit are proven.",
+      },
     ],
+    cta: {
+      title: "Give your customers a better experience",
+      body: "Tell us where service or operations are under pressure, and we'll show you how we would approach it.",
+    },
+    enquiryKey: "customer-experience-operations",
   },
+
+  /* ───────────────────────── 04 AI & AUTOMATION ───────────────────────── */
   {
+    drives: ["operations", "growth"],
     slug: "ai-automation",
+    href: "/services/ai-automation",
     number: "04",
     name: "AI & Automation",
-    shortName: "AI & Automation",
-    icon: Bot,
+    icon: Cpu,
+    tagline: "Practical automation that removes repetitive work and speeds up response times.",
     summary:
-      "Practical AI workflows and automation that remove repetitive work from support, sales, reporting and operations.",
-    headline: "Automation that removes real work, not just adds new tools.",
-    intro:
-      "AI is useful when it solves a specific, measurable problem. Our AI & Automation division starts with your processes, identifies where time and money are lost, and builds automations that your team will actually use.",
-    metaTitle: "AI & Business Automation Services",
-    metaDescription:
-      "AI-powered workflows, customer support automation, lead qualification, CRM automation, reporting automation and process automation from OPERZAA.",
-    problems: [
-      "Staff copy information between systems by hand every day.",
-      "Leads wait hours for a response or are never qualified.",
-      "Reports take days to assemble and are out of date when they arrive.",
-      "You have tried AI tools but they never became part of how work is done.",
-    ],
+      "AI-powered workflows, CRM automation and reporting automation focused on measurable operational gains, not technology for its own sake.",
+    meta: {
+      title: "AI & Automation — Workflow & Support Automation",
+      description:
+        "OPERZAA designs practical AI and automation: lead qualification, customer support automation, CRM automation, reporting and business process automation.",
+    },
+    hero: {
+      title: "AI and automation, applied where it pays off",
+      lead: "We identify the repetitive, time-consuming work in your marketing, sales and operations, then automate it with reliable workflows and carefully applied AI, keeping people in control where judgement matters.",
+    },
+    intro: {
+      heading: "Start with the problem, not the tool",
+      body: [
+        "Many AI projects fail because they start with technology and look for a use case afterwards. We work the other way round: we find the processes that cost your team the most time or slow down your customers, and then decide whether simple automation, AI, or a combination is the right answer.",
+        "The result is a set of practical workflows that save time, reduce errors and improve response times, with clear documentation so your team understands exactly how they work.",
+      ],
+    },
     services: [
-      { name: "AI-powered workflows", description: "Workflows that use AI to classify, summarise, draft or route information, with people reviewing where it matters.", icon: Workflow },
-      { name: "Customer support automation", description: "Ticket triage, tagging, suggested replies and self-service answers grounded in your own knowledge base.", icon: Headset },
-      { name: "Lead qualification automation", description: "Enriching, scoring and routing new leads instantly so sales follows up on the right ones first.", icon: Filter },
-      { name: "CRM automation", description: "Automatic record updates, task creation, reminders and data hygiene inside your CRM.", icon: RefreshCcw },
-      { name: "Business process automation", description: "Connecting your tools with platforms such as Zapier, Make or n8n, or custom integrations where needed.", icon: Cog },
-      { name: "Reporting automation", description: "Dashboards and scheduled reports that pull data together automatically.", icon: FileBarChart },
-      { name: "AI-powered operational optimization", description: "Reviewing operations to find where AI can reduce cost, errors or turnaround time, and building a phased plan.", icon: Sparkles },
+      {
+        name: "AI-Powered Workflows",
+        description: "Workflows that use AI to classify, summarize, draft or route information, with human review where it matters.",
+        icon: Workflow,
+      },
+      {
+        name: "Customer Support Automation",
+        description: "Automated triage, suggested replies and self-service answers that reduce response times without losing the human touch.",
+        icon: LifeBuoy,
+      },
+      {
+        name: "Lead Qualification Automation",
+        description: "Score, enrich and route new leads automatically so sales follows up with the right prospects first.",
+        icon: Filter,
+      },
+      {
+        name: "CRM Automation",
+        description: "Automate data entry, task creation, follow-up reminders and pipeline updates inside your CRM.",
+        icon: RefreshCw,
+      },
+      {
+        name: "Business Process Automation",
+        description: "Connect your tools and remove manual handoffs between teams, forms, spreadsheets and systems.",
+        icon: Settings2,
+      },
+      {
+        name: "Reporting Automation",
+        description: "Scheduled dashboards and reports that pull data together automatically, so decisions aren't delayed.",
+        icon: BarChart3,
+      },
+      {
+        name: "AI-Powered Operational Optimization",
+        description: "Analyze operational data to identify bottlenecks and opportunities to improve speed, cost and quality.",
+        icon: Radar,
+      },
     ],
     outcomes: [
-      { title: "Hours returned", body: "Repetitive tasks handled automatically, freeing your team for higher-value work." },
-      { title: "Faster turnaround", body: "Leads, tickets and requests processed in minutes rather than hours." },
-      { title: "Fewer errors", body: "Consistent, rules-based handling reduces manual mistakes." },
+      { title: "Hours returned to your team", description: "Repetitive tasks handled automatically, so people focus on work that needs judgement." },
+      { title: "Faster responses", description: "Leads and customer requests are routed and acknowledged without waiting in an inbox." },
+      { title: "Fewer manual errors", description: "Data moves between systems consistently instead of being copied by hand." },
+      { title: "Better information, sooner", description: "Automated reporting gives leaders an up-to-date view without manual compilation." },
     ],
     approach: [
-      { title: "Process review", body: "We map the workflow, measure the time it takes and identify what can be automated safely." },
-      { title: "Prioritise", body: "We rank opportunities by value, effort and risk, and agree where people stay in the loop." },
-      { title: "Build and test", body: "We build the automation, test it with real cases and document how it works." },
-      { title: "Monitor and improve", body: "We monitor performance, handle exceptions and refine as your process changes." },
+      { title: "Discover", description: "We map your workflows and quantify where time and errors are concentrated." },
+      { title: "Prioritize", description: "We shortlist automation opportunities by impact, effort and risk." },
+      { title: "Build & test", description: "We build workflows in your tools, test them with real scenarios and document them." },
+      { title: "Monitor", description: "We monitor performance, handle exceptions and refine the workflows as your business changes." },
     ],
-    fit: [
-      "Teams spending hours on manual data entry or reporting",
-      "Sales teams that need faster lead response",
-      "Support teams handling high volumes of repetitive questions",
-      "Owners who want a practical AI plan rather than experiments",
+    idealFor: [
+      "Teams spending hours each week on copy-and-paste admin",
+      "Businesses with slow lead response or support response times",
+      "Companies with data spread across disconnected tools",
+      "Leaders who want to adopt AI responsibly and measurably",
     ],
+    relatedIndustries: ["saas-technology", "real-estate-property", "healthcare-clinics", "ecommerce"],
     faqs: [
-      { q: "Will automation replace our staff?", a: "That is not our starting point. Most clients use automation to remove repetitive tasks so their existing people can handle more valuable work and growth without proportional hiring." },
-      { q: "Is our data safe with AI tools?", a: "We choose tools and configurations based on your data-protection requirements, keep data inside your own accounts where possible, and document what data each automation touches." },
-      { q: "Which tools do you build with?", a: "We use established platforms such as Zapier, Make, n8n, your CRM's native automation and leading AI models, and write custom integrations when off-the-shelf tools are not enough." },
+      {
+        question: "Which tools do you work with?",
+        answer:
+          "We work with widely used CRMs, help desks, automation platforms and AI services. Tool choice is driven by your existing stack, budget and data requirements, and we'll recommend options during scoping.",
+      },
+      {
+        question: "Will AI replace our team?",
+        answer:
+          "That isn't our goal. We automate repetitive tasks and use AI to assist people, keeping humans in control of decisions, customer relationships and quality.",
+      },
+      {
+        question: "How do you handle data privacy with AI tools?",
+        answer:
+          "We assess what data a workflow needs, avoid sending sensitive data to AI services unless it is appropriate and agreed, and document how each workflow handles information.",
+      },
     ],
+    cta: {
+      title: "Find your best automation opportunities",
+      body: "Book a discovery call and we'll talk through the processes that take the most time in your business.",
+    },
+    enquiryKey: "ai-automation",
   },
 ];
 
-export const seoService = {
-  slug: "seo-ai-search-optimization",
-  name: "SEO & AI Search Optimization",
-  href: "/services/seo-ai-search-optimization/",
-};
+export const getDivision = (slug: string) => divisions.find((d) => d.slug === slug);
 
-export function getDivision(slug: string) {
-  return divisions.find((d) => d.slug === slug);
-}
+/** Options used by the contact form's "Services required" field. */
+export const serviceOptions = [
+  { value: "seo-ai-search", label: "SEO & AI Search Optimization" },
+  { value: "growth-marketing", label: "Paid media, social & CRO" },
+  { value: "sales-revenue-operations", label: "Sales & Revenue Operations" },
+  { value: "customer-experience-operations", label: "Customer Experience & Operations" },
+  { value: "ai-automation", label: "AI & Automation" },
+  { value: "not-sure", label: "Not sure yet — I'd like advice" },
+] as const;
+
+export type ServiceOptionValue = (typeof serviceOptions)[number]["value"];

@@ -1,74 +1,154 @@
 # OPERZAA website
 
-The marketing website for **OPERZAA** (Operzaa SMC Ltd), live at https://operzaa.com.
+Marketing website for OPERZAA (Operzaa SMC Ltd), *the operating engine behind growing businesses*. Live address: https://operzaa.com
+Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS v4.
 
-Built with **Next.js (App Router) + TypeScript + Tailwind CSS v4 + Lucide icons**. Every page is statically generated at build time, so the site is fast and cheap to host.
+## Quick start
 
-## Run it locally
+Requires Node.js 20.9 or later.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build (also type-checks)
-npm start          # serve the production build
+cp .env.example .env.local   # optional: every integration is optional
+npm run dev                  # http://localhost:3000
 ```
 
-Node.js 20 or newer is required.
-
-## Deploying
-
-The repository is connected to Vercel (team Operzaa_Tec_1, project `operzaa`). Every push to `main` deploys to production and every pull request gets a preview URL.
-
-`vercel.json` sets `"framework": "nextjs"`, so Vercel builds the site as Next.js even though the project was originally created for the old static HTML site. No dashboard change should be needed. If a deployment ever serves raw files instead of pages, open **Vercel → Project → Settings → Build & Deployment** and set Framework Preset to **Next.js**, with Build Command, Output Directory and Install Command left on their defaults.
-
-Optional environment variable (Vercel → Settings → Environment Variables):
-
-| Name | Purpose |
+| Script | What it does |
 | --- | --- |
-| `NEXT_PUBLIC_LEAD_ENDPOINT` | Send all form submissions as JSON to your own endpoint (CRM, Zapier/Make/n8n webhook, or a future audit engine) instead of FormSubmit. |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build (`PORT` env var, default 3000) |
+| `npm run typecheck` | TypeScript check |
+| `npm run check:links -- <url>` | QA crawl: status codes, one H1, titles/descriptions/canonicals, JSON-LD, anchors |
 
-## Where to change things
+## Positioning
+
+OPERZAA is presented as a technology-enabled growth partner, *the operating engine behind growing businesses*, not as an SEO or marketing agency. The site is organized around three outcomes:
+- **Visibility:** being discovered across search, AI answers and digital channels.
+- **Growth:** qualified prospects, customers and revenue operations.
+- **Operations:** customer experience and efficiency through people, technology and AI.
+
+The four divisions deliver those outcomes. SEO & AI Search Optimization is the lead *visibility capability*. It keeps its own in-depth page and published pricing, but it doesn't define the brand. Keep homepage copy outcome-led and free of SEO task lists.
+
+## Where to edit content
 
 | What | File |
 | --- | --- |
-| Company facts, contact email, phone/address placeholders, booking link, GTM ID | `src/content/site.ts` |
-| Service divisions and their copy | `src/content/services.ts` |
-| SEO & AI Search Optimization page | `src/app/services/seo-ai-search-optimization/page.tsx` |
-| Industries | `src/content/industries.ts` |
-| Pricing packages, comparison table and pricing FAQ | `src/content/pricing.ts` |
-| Homepage FAQ | `src/content/faqs.ts` |
-| Form fields (contact, assessment, pop-up) | `src/content/forms.ts` |
+| Company details, domain, contact details, Tag Manager ID | `src/config/site.ts` |
+| Privacy policy and terms | `src/app/privacy/page.tsx`, `src/app/terms/page.tsx` |
+| Leadership profiles (section hidden while empty) | `leadership` in `src/app/about/page.tsx` |
+| Redirects from old addresses | `next.config.ts` |
+| Navigation and CTAs | `src/content/navigation.ts` |
+| The three outcomes (Visibility, Growth, Operations) | `src/content/outcomes.ts` |
+| Divisions and services (`drives` links each division to its outcomes) | `src/content/services.ts` |
+| Industry pages | `src/content/industries.ts` |
+| Pricing, comparison table, exclusions | `src/content/pricing.ts` |
+| Home and assessment FAQs | `src/content/faqs.ts` |
 | Insights articles and categories | `src/content/insights.ts` |
-| Colours, fonts, buttons, form styles | `src/app/globals.css` |
+| Case studies and testimonials (empty until real) | `src/components/sections/Proof.tsx` |
 
-### Placeholders to fill in
+Nothing is invented. Case studies, testimonials and the online calendar show a labelled **placeholder** until they're real. An empty phone number, address or leadership list is simply left off the page.
 
-Placeholders are visibly labelled on the site and never presented as real proof.
+**Publishing an article:** in `src/content/insights.ts`, set `status: "published"`, add `publishedAt` (YYYY-MM-DD), replace the editor notes, and use a real named author if you have one. Published articles are indexed, added to the sitemap and given BlogPosting schema. Drafts are labelled, noindex and kept out of the sitemap, and their editor notes only show in development. The first article in the list is the featured one.
 
-- **Discovery call booking**: set `bookingUrl` in `src/content/site.ts` to a Calendly / Cal.com / HubSpot Meetings link. The contact page then embeds the calendar instead of the placeholder.
-- **Phone number and address**: set `contact.phone` / `contact.address`. Empty values are hidden.
-- **LinkedIn / X**: set `social.*`. They are added to the Organization schema automatically.
-- **Case studies and testimonials** (homepage): replace the `Placeholder` blocks in `src/app/page.tsx` once a client approves publication.
-- **Leadership team** (about page): replace the placeholder profiles in `src/app/about/page.tsx`.
-- **Draft articles**: the three articles with `status: "draft"` are outlines. They show a DRAFT label, are `noindex`, and are left out of the sitemap and `llms.txt` until their status is changed to `"published"`.
+## Visual design system
 
-### Adding an article
+The layout is editorial: split heroes, numbered lists and restrained cards on a navy, sand and white base. A colour layer sits on top of it:
+- dark sections lit by soft teal, azure and iris glows
+- a teal-to-violet brand gradient on a few key words
+- one colour per outcome, used on icons, labels and accents
 
-Add an object to `articles` in `src/content/insights.ts` with a unique `slug`, a `category`, `status: "published"`, a date and its sections. The table of contents, reading time, related articles, sitemap entry, `llms.txt` entry and BlogPosting schema are generated automatically.
+| Piece | Where |
+| --- | --- |
+| Colour tokens: navy and teal brand core, plus azure, iris and coral supporting hues | `src/app/globals.css` (`@theme`) |
+| Outcome and division colours: Visibility teal, Growth coral, Operations iris, AI & Automation azure | `src/lib/hues.ts` |
+| Gradient lighting for dark sections (`<Aurora />`) | `src/components/ui/Aurora.tsx` |
+| Brand gradient on key words, and the call-to-action panel's background | `text-gradient-brand`, `text-gradient-brand-ink` and `bg-mesh` in `globals.css` |
+| Buttons, cards and section headings | `src/components/ui/Button.tsx`, `src/components/sections/Cards.tsx`, `src/components/ui/Typography.tsx` |
 
-## Forms and lead tracking
+Motion is decorative only, and every animation stops for visitors who prefer reduced motion.
 
-- Contact form, free visibility assessment and the discovery-call pop-up post to FormSubmit's AJAX endpoint, which emails `contact@operzaa.com` (`src/lib/leads.ts`). Each form validates in the browser and shows a clear error state if sending fails.
-- On success the visitor goes to `/thank-you/?form=…`, which pushes `generate_lead` (with `form_type`) to the dataLayer once per real submission.
-- The free assessment goes through `src/lib/assessment.ts`. It is a human-led review today; to connect an automated audit engine later, implement `AssessmentProvider` there. Nothing on the site claims an automated audit has run.
+## Forms
+
+The contact form and the free visibility assessment both work the same way:
+
+1. The browser checks the fields, then posts them to `/api/contact/` or `/api/assessment/`.
+2. The server checks them again, drops spam (a honeypot field plus a minimum fill time), and limits each IP to 10 submissions per 10 minutes and 32 KB each.
+3. The lead is delivered:
+   - to `LEAD_WEBHOOK_URL` and/or Resend, if they're set and working
+   - otherwise through **FormSubmit**, which emails **contact@operzaa.com** (the default, no account needed)
+4. The visitor moves to `/thank-you/`, which reports one `generate_lead` event. If delivery fails, the form says so, keeps everything typed and shows the email address.
+
+In development, leads are printed to the terminal and no email is sent.
+
+**FormSubmit activation:** the first submission from a new web address can trigger an activation email to the inbox. Click its link once.
+
+**Webhook payload:**
+
+```json
+{ "type": "contact|assessment", "submittedAt": "ISO date", "source": "URL of the page the form was sent from", "data": { "...form fields": "" } }
+```
+
+**Visibility assessment:** requests are reviewed by a person, and the site never claims an automated audit ran. To add an automated engine later, implement the `AssessmentEngine` interface in `src/lib/assessment-engine.ts`.
 
 ## Analytics and consent
 
-Google Tag Manager `GTM-ML9MT3TP` loads on first interaction or after 5 seconds (immediately on `/thank-you/`), behind Google Consent Mode v2 defaults of "denied". The cookie banner stores the choice in `localStorage.oz_consent`; Global Privacy Control is treated as a reject.
+- Google Tag Manager `GTM-ML9MT3TP` loads GA4. The ID is `gtmId` in `src/config/site.ts`; clearing it removes both analytics and the cookie banner.
+- Consent Mode v2 starts with everything denied. Analytics storage is granted only after "Accept analytics". Advertising storage is never granted.
+- The choice is kept in the browser (`oz_consent`) and can be changed with "Cookie settings" in the footer. Rejecting also deletes the `_ga` cookies. A Global Privacy Control signal always counts as a rejection.
+- The container loads on the first interaction or after 5 seconds, and straight away on `/thank-you/`. It never loads on `localhost`.
+- Code: `src/components/analytics/`, `src/lib/consent.ts`, `src/lib/thank-you.ts`.
 
-## SEO and AI discovery
+## Environment variables
 
-- Unique titles, meta descriptions, canonical URLs, Open Graph and Twitter cards on every page (`src/lib/seo.ts`).
-- JSON-LD: Organization + WebSite on every page, BreadcrumbList on inner pages, Service (with Offers on pricing), FAQPage only where the same FAQ is visible on the page, BlogPosting on published articles.
-- `/sitemap.xml`, `/robots.txt` (AI crawlers explicitly allowed) and `/llms.txt` are generated from the content files, so they stay in sync.
-- Old URLs redirect permanently: `/solutions/` → `/services/`, `/how-it-works/` → `/about/#approach`, `/blog/*` → `/insights/*`.
+All optional. See `.env.example` for notes.
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Only for a copy on another address. The default is `https://operzaa.com`. |
+| `NEXT_PUBLIC_BOOKING_URL` | Calendly, Cal.com or HubSpot booking link (full `https://` URL), embedded on `/contact/#book-a-call`. |
+| `LEAD_WEBHOOK_URL` | Sends each submission as JSON to Zapier, Make, n8n, a CRM or your API instead of FormSubmit. |
+| `RESEND_API_KEY`, `LEAD_NOTIFICATION_EMAIL`, `LEAD_FROM_EMAIL` | Emails each submission through Resend instead of FormSubmit. The sending domain must be verified. |
+
+## Deployment
+
+### Vercel
+The GitHub repository is `operzaasmc/operzaa`. `vercel.json` sets the framework to Next.js, so a project first created for the old static site still builds correctly. Pushing to the branch Vercel uses for production (normally `main`) publishes the site. Other branches get a preview address.
+
+### Any Node.js host (VPS, Render, Railway, Docker…)
+```bash
+npm ci
+npm run build
+PORT=3000 npm start
+```
+Put it behind HTTPS (for example Nginx or Caddy). A static export isn't possible because the form API routes need a server.
+
+### Security and reliability (already in the code)
+- Security headers on every response (`next.config.ts`): a narrow Content-Security-Policy (`frame-ancestors`, `object-src`, `base-uri`, `form-action`), HSTS, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. No `X-Powered-By`.
+- Branded error pages: `src/app/not-found.tsx` (404), `src/app/error.tsx` (a page fails to render) and `src/app/global-error.tsx` (the whole layout fails).
+- The per-IP rate limit is held in memory per server instance. On Vercel or other serverless hosts, also add a rate-limit rule for `/api/contact/` and `/api/assessment/` in the platform firewall.
+
+### After deploying
+- Run `npm run check:links -- https://your-domain`.
+- Submit `https://operzaa.com/sitemap.xml` to Google Search Console and Bing Webmaster Tools.
+- Send a test enquiry and a test assessment request, and confirm both arrive at contact@operzaa.com.
+- Run PageSpeed Insights on the home page and the SEO page.
+
+## Still to add
+
+- [ ] Send one real test through each form after publishing, and activate FormSubmit if it asks.
+- [ ] Booking URL (`NEXT_PUBLIC_BOOKING_URL`).
+- [ ] Phone number and address, if you want them public (`src/config/site.ts`).
+- [ ] Leadership names, roles and bios (`src/app/about/page.tsx`).
+- [ ] Real case studies and testimonials, with client permission, in `Proof.tsx`.
+- [ ] Review the 3 draft articles, then publish.
+- [ ] Social profile links (`social` in `site.ts`), once the profiles exist.
+
+## Notes
+
+- Page addresses end in a slash (`trailingSlash` in `next.config.ts`) because those are the addresses Google has indexed.
+- The free review is called **Free Visibility Assessment** everywhere. Its button label lives in `SECONDARY_CTA` (`src/content/navigation.ts`); it replaces the brief's "Get a Free Website Audit" so the button matches the page it opens.
+- Spelling is US English (matching "Optimization"), except "enquiry", which the brief uses.
+- `/llms.txt` is an optional plain-text summary for AI systems. It isn't a ranking factor.
+- Security headers are set in `next.config.ts`.
+- `QA-REPORT.md` records what was tested before launch and what still needs external setup.

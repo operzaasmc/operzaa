@@ -1,140 +1,144 @@
 import Link from "next/link";
-import { Mail, Clock, Globe2, ArrowRight, Phone, MapPin } from "lucide-react";
+import { ArrowRight, Clock, Globe2, Mail, MapPin, Phone, ScanSearch } from "lucide-react";
+import { PageHero } from "@/components/sections/PageHero";
+import { ContactForm } from "@/components/forms/ContactForm";
+import { BookingEmbed } from "@/components/forms/BookingEmbed";
+import { Container } from "@/components/ui/Container";
+import { Section } from "@/components/ui/Section";
+import { ROUTES } from "@/content/navigation";
+import { siteConfig } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
-import { LeadForm } from "@/components/LeadForm";
-import { BookingEmbed } from "@/components/BookingEmbed";
-import { Breadcrumbs } from "@/components/ui";
-import { contactFields } from "@/content/forms";
-import { site, ctas } from "@/content/site";
 
 export const metadata = buildMetadata({
-  title: "Contact Us | Book a Discovery Call",
+  title: "Contact Us — Book a Discovery Call",
   description:
-    "Talk to OPERZAA about SEO, AI search, revenue operations, customer experience or automation. Send an enquiry or book a discovery call.",
-  path: "/contact/",
+    "Talk to OPERZAA about search and AI visibility, marketing, sales operations, customer experience or automation. Send an enquiry or book a discovery call.",
+  path: ROUTES.contact,
 });
 
-const steps = [
-  { title: "We review your enquiry", body: "A specialist looks at your website and goals before we reply." },
-  { title: "Discovery call", body: "A focused 30-minute conversation about where you are and where you want to be." },
-  { title: "Recommendations & proposal", body: "If there's a fit, you get a clear scope, timeline and price. No pressure if not." },
+const nextSteps = [
+  { title: "We review your enquiry", text: "We read your goals and look at your website before we reply." },
+  { title: "We get in touch", text: "We reply by email to arrange a call or ask any clarifying questions." },
+  { title: "We recommend a starting point", text: "If there's a fit, you'll get a clear, practical recommendation. No obligation." },
 ];
 
 export default function ContactPage() {
+  const { contact } = siteConfig;
+
   return (
     <>
-      <section className="on-dark relative overflow-hidden bg-ink text-white">
-        <div className="grid-backdrop pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black_15%,transparent_65%)]" aria-hidden />
-        <div className="container-x relative pt-14 pb-40 md:pt-20">
-          <Breadcrumbs items={[{ name: "Contact", path: "/contact/" }]} dark />
-          <div className="mt-8 max-w-3xl animate-rise">
-            <p className="eyebrow">Contact</p>
-            <h1 className="t-1 mt-4">
-              Let&apos;s build your next stage <span className="serif-accent text-signal">of growth.</span>
-            </h1>
-            <p className="lede mt-6 max-w-2xl">
-              Tell us about your business and what you want to achieve. We&apos;ll reply within one business day with honest next steps.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative pb-20 md:pb-28">
-        <div className="container-x -mt-28 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-          <div id="enquiry" className="scroll-mt-28 rounded-[var(--radius-card)] border border-line bg-white p-6 shadow-[0_30px_60px_-35px_rgba(10,16,32,0.35)] sm:p-10">
-            <h2 className="text-[26px] tracking-tight">Send us an enquiry</h2>
-            <p className="mt-2 mb-8 text-[15.5px] text-slate-ink">All fields marked optional can be skipped. Everything else helps us prepare properly.</p>
-            <LeadForm
-              kind="contact"
-              fields={contactFields}
-              submitLabel="Send enquiry"
-              footnote={
-                <>
-                  We use your details only to respond. See our{" "}
-                  <Link href="/privacy/" className="underline">
-                    Privacy Policy
-                  </Link>
-                  .
-                </>
-              }
-            />
-          </div>
-
-          <aside className="space-y-6 lg:pt-32">
-            <div className="rounded-[var(--radius-card)] border border-line p-7">
-              <p className="font-mono text-[11px] tracking-[0.14em] text-mist uppercase">Contact details</p>
-              <ul className="mt-5 space-y-4 text-[15.5px]">
-                <li className="flex gap-3">
-                  <Mail className="mt-0.5 size-5 shrink-0 text-signal-ink" aria-hidden />
-                  <a href={`mailto:${site.contact.email}`} className="font-semibold underline decoration-signal decoration-2 underline-offset-4">
-                    {site.contact.email}
-                  </a>
-                </li>
-                {site.contact.phone && (
-                  <li className="flex gap-3">
-                    <Phone className="mt-0.5 size-5 shrink-0 text-signal-ink" aria-hidden />
-                    <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`}>{site.contact.phone}</a>
-                  </li>
-                )}
-                {site.contact.address && (
-                  <li className="flex gap-3">
-                    <MapPin className="mt-0.5 size-5 shrink-0 text-signal-ink" aria-hidden />
-                    <span>{site.contact.address}</span>
-                  </li>
-                )}
-                <li className="flex gap-3 text-slate-ink">
-                  <Clock className="mt-0.5 size-5 shrink-0 text-signal-ink" aria-hidden />
-                  {site.contact.hours}
-                </li>
-                <li className="flex gap-3 text-slate-ink">
-                  <Globe2 className="mt-0.5 size-5 shrink-0 text-signal-ink" aria-hidden />
-                  Working with businesses in the UK, US, Canada, Australia and beyond.
-                </li>
-              </ul>
-            </div>
-            <div className="rounded-[var(--radius-card)] bg-paper p-7">
-              <p className="font-mono text-[11px] tracking-[0.14em] text-mist uppercase">What happens next</p>
-              <ol className="mt-5 space-y-5">
-                {steps.map((s, i) => (
-                  <li key={s.title} className="flex gap-4">
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-[11px] text-white">{i + 1}</span>
-                    <div>
-                      <p className="font-semibold">{s.title}</p>
-                      <p className="mt-1 text-[14.5px] text-slate-ink">{s.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <Link href={ctas.assessment.href} className="group block rounded-[var(--radius-card)] bg-ink p-7 text-white">
-              <p className="text-[17px] font-semibold">Prefer to start with data?</p>
-              <p className="mt-1 text-[14.5px] text-[#b5bdcc]">Request a free website visibility assessment instead.</p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-signal">
-                Request assessment <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-              </span>
+      <PageHero
+        breadcrumbs={[{ name: "Contact", path: ROUTES.contact }]}
+        eyebrow="Contact"
+        title="Talk to OPERZAA about your growth plans"
+        lead="Tell us about your business and what you want to achieve. Send an enquiry below, or book a discovery call with our team."
+        actions={
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-[15px]">
+            <a href="#enquiry" className="inline-flex items-center gap-2 font-semibold text-white hover:text-accent-300">
+              Send an enquiry <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+            <a href="#book-a-call" className="inline-flex items-center gap-2 font-semibold text-white hover:text-accent-300">
+              Book a discovery call <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+            <Link href={ROUTES.assessment} className="inline-flex items-center gap-2 font-semibold text-white hover:text-accent-300">
+              Free visibility assessment <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
-          </aside>
-        </div>
+          </div>
+        }
+      />
+
+      <section id="enquiry" aria-labelledby="enquiry-heading" className="relative bg-white py-16 sm:py-20 lg:py-24">
+        <Container>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-7 xl:col-span-8">
+              <div className="rounded-2xl border border-sand-200 bg-white p-6 shadow-[0_24px_60px_-40px_rgb(6_20_41/0.35)] sm:p-10">
+                <h2 id="enquiry-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+                  Send us an enquiry
+                </h2>
+                <p className="mt-2 text-[15px] text-slate-600">
+                  The more context you share, the more useful our first conversation will be.
+                </p>
+                <div className="mt-8">
+                  <ContactForm />
+                </div>
+              </div>
+            </div>
+
+            <aside className="space-y-6 lg:col-span-5 xl:col-span-4">
+              <div className="rounded-2xl bg-navy-950 p-7 text-slate-300">
+                <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent-300">What happens next</h2>
+                <ol className="mt-6 space-y-6">
+                  {nextSteps.map((s, i) => (
+                    <li key={s.title} className="flex gap-4">
+                      <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-white/15 font-mono text-xs text-white">
+                        {i + 1}
+                      </span>
+                      <span>
+                        <span className="block font-semibold text-white">{s.title}</span>
+                        <span className="mt-1 block text-sm leading-relaxed text-slate-400">{s.text}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className="rounded-2xl border border-sand-200 p-7">
+                <h2 className="text-lg font-bold">Contact details</h2>
+                <ul className="mt-5 space-y-4 text-[15px]">
+                  <li className="flex gap-3">
+                    <Mail className="mt-0.5 size-5 shrink-0 text-accent-600" aria-hidden="true" />
+                    <a href={`mailto:${contact.email}`} className="font-medium text-navy-950 hover:text-accent-700">
+                      {contact.email}
+                    </a>
+                  </li>
+                  {contact.phone && (
+                    <li className="flex gap-3">
+                      <Phone className="mt-0.5 size-5 shrink-0 text-accent-600" aria-hidden="true" />
+                      <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="font-medium text-navy-950 hover:text-accent-700">
+                        {contact.phone}
+                      </a>
+                    </li>
+                  )}
+                  <li className="flex gap-3">
+                    <MapPin className="mt-0.5 size-5 shrink-0 text-accent-600" aria-hidden="true" />
+                    <span className="text-slate-700">{contact.address || `Based in ${siteConfig.baseCountry}`}</span>
+                  </li>
+                  {contact.hours && (
+                    <li className="flex gap-3">
+                      <Clock className="mt-0.5 size-5 shrink-0 text-accent-600" aria-hidden="true" />
+                      <span className="text-slate-700">{contact.hours}</span>
+                    </li>
+                  )}
+                  <li className="flex gap-3">
+                    <Globe2 className="mt-0.5 size-5 shrink-0 text-accent-600" aria-hidden="true" />
+                    <span className="text-slate-700">Serving clients in the UK, US, Canada, Australia and beyond</span>
+                  </li>
+                </ul>
+              </div>
+
+              <Link
+                href={ROUTES.assessment}
+                className="group flex items-start gap-4 rounded-2xl border border-accent-200 bg-accent-50/60 p-6 transition-colors hover:border-accent-400"
+              >
+                <ScanSearch className="mt-0.5 size-6 shrink-0 text-accent-700" aria-hidden="true" />
+                <span>
+                  <span className="block font-semibold text-navy-950">Not ready for a call?</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-slate-600">
+                    Request a free visibility assessment instead.
+                  </span>
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-700">
+                    Get the assessment <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                </span>
+              </Link>
+            </aside>
+          </div>
+        </Container>
       </section>
 
-      <section id="book" className="section scroll-mt-20 border-t border-line bg-paper">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-start">
-          <div>
-            <p className="eyebrow">Discovery call</p>
-            <h2 className="t-2 mt-4">Book a discovery call.</h2>
-            <p className="lede mt-5">A free, 30-minute video call with our team. Useful whether you are ready to start or just exploring options.</p>
-            <ul className="mt-8 space-y-3 text-[16px]">
-              {["Your goals and current challenges", "Where your visibility and pipeline stand today", "What we would prioritise, and why", "Pricing and next steps, if there's a fit"].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <span className="mt-[11px] h-[2px] w-3.5 shrink-0 bg-signal" aria-hidden />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <BookingEmbed />
-        </div>
-      </section>
+      <Section id="book-a-call" tone="sand" aria-label="Book a discovery call">
+        <BookingEmbed />
+      </Section>
     </>
   );
 }

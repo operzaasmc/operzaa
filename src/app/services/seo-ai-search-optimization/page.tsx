@@ -1,452 +1,743 @@
 import Link from "next/link";
+import { Aurora } from "@/components/ui/Aurora";
 import {
-  ArrowRight,
-  Check,
-  Wrench,
-  FileText,
-  MapPin,
-  Network,
+  Ban,
+  BarChart3,
   Bot,
+  Building2,
+  Check,
+  Code2,
+  FileSearch,
+  KeyRound,
+  MapPin,
+  Minus,
   Newspaper,
+  PenLine,
   Radar,
-  MousePointerClick,
-  FileBarChart,
   Search,
   Sparkles,
-  MessageSquareText,
-  Globe,
-  Layers,
-  Gauge,
-  ShieldCheck,
-  Target,
-  Users,
+  Telescope,
+  Wrench,
 } from "lucide-react";
-import { buildMetadata, serviceLd } from "@/lib/seo";
-import { JsonLd } from "@/components/JsonLd";
-import { PageHero, CtaButtons, CtaBand, SectionHeading, FaqList } from "@/components/ui";
-import { plans } from "@/content/pricing";
-import { ctas } from "@/content/site";
+import { PageHero } from "@/components/sections/PageHero";
+import { CTASection } from "@/components/sections/CTASection";
+import { FAQList } from "@/components/sections/FAQ";
+import { CheckList } from "@/components/sections/Cards";
+import { ArrowLink, ButtonLink } from "@/components/ui/Button";
+import { Section } from "@/components/ui/Section";
+import { Eyebrow, SectionHeading } from "@/components/ui/Typography";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { contactHref, PRIMARY_CTA, ROUTES, SECONDARY_CTA } from "@/content/navigation";
+import { formatPrice, PACKAGE_LINE, pricingTiers } from "@/content/pricing";
+import type { FAQItem } from "@/content/types";
+import { buildMetadata, serviceSchema } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
-const PATH = "/services/seo-ai-search-optimization/";
+const PATH = ROUTES.seo;
 
 export const metadata = buildMetadata({
-  title: "SEO & AI Search Optimization (GEO/AEO) Services",
+  title: "SEO & AI Search Optimization (GEO / AEO) Services",
   description:
-    "Get found in Google and referenced by ChatGPT, Perplexity and Gemini. Technical SEO, content, authority and GEO/AEO with realistic timelines and clear reporting.",
+    "SEO and AI Search Optimization from OPERZAA: get found on Google and become easier for ChatGPT, Perplexity and Google's AI features to understand and cite.",
   path: PATH,
 });
 
-const toc = [
-  { id: "what-is-seo", label: "What is SEO" },
-  { id: "what-is-ai-search", label: "What is AI Search Optimization" },
-  { id: "why-both", label: "Why you need both" },
-  { id: "landscape", label: "The search landscape" },
-  { id: "what-we-do", label: "What we do" },
-  { id: "methodology", label: "Methodology" },
-  { id: "timelines", label: "Timelines" },
-  { id: "measurement", label: "Measurement" },
-  { id: "why-operzaa", label: "Why OPERZAA" },
-  { id: "faq", label: "FAQ" },
-];
+/* ─────────────────────────── Content ─────────────────────────── */
 
-const seoPillars = [
-  { icon: Wrench, title: "Technical", body: "Search engines can crawl, render and index your site quickly. Pages load fast and work well on mobile." },
-  { icon: FileText, title: "Relevance", body: "Each important page clearly answers a specific search intent, with the right structure, headings and depth." },
-  { icon: Newspaper, title: "Authority", body: "Credible websites link to and mention you, signalling that your business is trustworthy." },
-  { icon: MapPin, title: "Local", body: "Your Google Business Profile, reviews and location pages help you appear in map and 'near me' results." },
+const landscape = [
+  { name: "Google Search & Maps", shows: "Ranked results, local pack, rich results", layer: "SEO" },
+  { name: "Google AI Overviews & AI Mode", shows: "AI-generated summaries with source links", layer: "SEO + AI" },
+  { name: "ChatGPT search", shows: "Conversational answers, often with sources", layer: "AI" },
+  { name: "Perplexity", shows: "Answers with cited sources", layer: "AI" },
+  { name: "Microsoft Copilot & Bing", shows: "AI answers alongside search results", layer: "SEO + AI" },
 ];
 
 const comparison = [
-  { k: "Where you appear", seo: "Organic search results and local map listings", ai: "AI-generated answers, summaries and recommendations" },
-  { k: "What the user sees", seo: "A list of links to choose from", ai: "A synthesised answer, often with a few cited sources or named brands" },
-  { k: "Primary signals", seo: "Crawlability, relevance, links, page experience, local signals", ai: "Clear, factual content, consistent brand information, mentions on trusted sources, accessible pages" },
-  { k: "How it's measured", seo: "Rankings, impressions, clicks, organic leads", ai: "Brand mentions and citations across tracked prompts, AI referral traffic" },
-  { k: "Maturity", seo: "Established, well-documented discipline", ai: "Emerging and changing quickly; best practice is still forming" },
+  {
+    label: "Primary goal",
+    seo: "Rank your pages in search results for relevant queries",
+    ai: "Be understood accurately and referenced in AI-generated answers",
+  },
+  {
+    label: "Where it shows up",
+    seo: "Google, Bing, map results, rich results",
+    ai: "ChatGPT, Perplexity, Copilot, Google AI Overviews and AI Mode",
+  },
+  {
+    label: "Key levers",
+    seo: "Technical health, relevant content, links and authority, local signals",
+    ai: "Entity clarity, answer-ready content, consistent facts across the web, credible mentions",
+  },
+  {
+    label: "How it's measured",
+    seo: "Impressions, clicks, rankings, organic traffic, conversions",
+    ai: "Presence and accuracy across a sampled set of prompts, citations, AI referral traffic",
+  },
+  {
+    label: "Shared foundation",
+    seo: "Crawlable, fast, well-structured website with genuinely useful content",
+    ai: "The same, because AI search experiences rely on the web and search indexes",
+  },
 ];
 
-const platforms = [
-  { icon: Search, name: "Google Search", body: "Still where most commercial research starts. Organic rankings, the local map pack and rich results drive a large share of high-intent visits." },
-  { icon: Sparkles, name: "Google AI features", body: "AI Overviews and AI Mode summarise answers above or instead of traditional results, citing pages Google considers helpful and reliable." },
-  { icon: MessageSquareText, name: "ChatGPT", body: "Can search the web and cite sources when answering. Buyers increasingly ask it to compare options and suggest providers." },
-  { icon: Globe, name: "Perplexity", body: "An answer engine that cites its sources for every response, making the pages it references highly visible." },
-  { icon: Bot, name: "Gemini, Claude & Copilot", body: "Other assistants used for research, each with its own way of retrieving and weighing information from the web." },
+const deliverables = [
+  { icon: Wrench, title: "Technical SEO audit & fixes", description: "Crawlability, indexing, site speed, Core Web Vitals, mobile usability, redirects, duplication and internal linking." },
+  { icon: KeyRound, title: "Keyword & question research", description: "The searches and questions that signal buying intent, mapped to the pages that should answer them." },
+  { icon: FileSearch, title: "On-page optimization", description: "Titles, headings, copy, internal links and calls to action, improved for people and search engines." },
+  { icon: PenLine, title: "Content strategy & production", description: "Service pages, guides, comparisons and FAQs that answer real buyer questions clearly and accurately." },
+  { icon: MapPin, title: "Local SEO", description: "Google Business Profile optimization, location pages, local citations and review-response processes." },
+  { icon: Code2, title: "Structured data & entity optimization", description: "Accurate schema markup and consistent business facts so machines can interpret who you are and what you do." },
+  { icon: Radar, title: "AI visibility baseline & monitoring", description: "We track how AI platforms describe you and your competitors across a defined set of buyer prompts." },
+  { icon: Newspaper, title: "Digital PR & authority building", description: "Relevant mentions and links from reputable sources. No paid link schemes or private blog networks." },
+  { icon: Telescope, title: "Competitor research", description: "Where competitors are visible and you aren't, and the realistic opportunities to close the gap." },
+  { icon: BarChart3, title: "Reporting & strategy", description: "Monthly reporting in plain language: what we did, what changed, what it means, and what comes next." },
 ];
 
-const workstreams = [
-  { icon: Wrench, title: "Technical SEO", body: "Crawl and indexation audits, site architecture, Core Web Vitals, mobile experience, canonicalisation, redirects and fixes implemented or specified for your developers." },
-  { icon: FileText, title: "Content strategy & optimisation", body: "Keyword and question research by intent, optimisation of existing pages, and new content that answers what buyers actually ask, written for people first." },
-  { icon: MapPin, title: "Local SEO", body: "Google Business Profile optimisation, consistent business listings, location pages and a review strategy for businesses that serve specific areas." },
-  { icon: Network, title: "Entity & structured data", body: "Making it unambiguous who you are, what you offer and where you operate, through consistent information and accurate schema markup." },
-  { icon: Bot, title: "AI crawler access & readability", body: "Checking that AI and search crawlers can access your key pages, and that content is structured so it can be understood and quoted accurately." },
-  { icon: Newspaper, title: "Authority & digital PR", body: "Earning relevant links and mentions through useful assets, expert commentary, partnerships and credible industry listings. No link schemes." },
-  { icon: Radar, title: "AI visibility monitoring", body: "Tracking how your brand appears for a defined set of buyer prompts across AI platforms, alongside competitors, over time." },
-  { icon: MousePointerClick, title: "Conversion optimisation", body: "Improving the pages that search traffic lands on, so more qualified visitors become enquiries." },
-  { icon: FileBarChart, title: "Reporting & strategy", body: "Clear monthly reports connecting the work to visibility, traffic quality and leads, with priorities for the month ahead." },
+const phases = [
+  {
+    when: "Weeks 1–2",
+    title: "Discover & audit",
+    points: ["Goals, audience and competitor review", "Technical and content audit", "Search and AI visibility baseline"],
+  },
+  {
+    when: "Weeks 2–6",
+    title: "Fix the foundations",
+    points: ["Priority technical fixes", "On-page optimization of key pages", "Structured data and business facts"],
+  },
+  {
+    when: "Months 2–4",
+    title: "Build relevance",
+    points: ["Content plan delivered in priority order", "Answer-ready service and FAQ content", "Local SEO improvements"],
+  },
+  {
+    when: "Months 3–6+",
+    title: "Grow authority",
+    points: ["Digital PR and relevant mentions", "Competitor gap content", "Expanded GEO / AEO work"],
+  },
+  {
+    when: "Ongoing",
+    title: "Measure & refine",
+    points: ["Monthly reporting", "AI visibility re-sampling", "Strategy adjusted on evidence"],
+  },
 ];
 
-const methodology = [
-  { phase: "Phase 1", when: "Weeks 1–4", title: "Discover & audit", body: "Technical audit, keyword and prompt research, competitor review, analytics and tracking checks, and an AI visibility baseline." },
-  { phase: "Phase 2", when: "Months 1–2", title: "Fix the foundations", body: "Priority technical fixes, on-page optimisation of key pages, Google Business Profile, structured data and tracking set-up." },
-  { phase: "Phase 3", when: "Months 2–6", title: "Build relevance & authority", body: "Content production and optimisation, internal linking, authority building and GEO/AEO implementation." },
-  { phase: "Phase 4", when: "Ongoing", title: "Measure, learn, compound", body: "Monthly reporting and strategy reviews. We double down on what is working and adapt as search and AI platforms change." },
+const expectations = [
+  {
+    when: "Month 1",
+    text: "You receive audit findings and a prioritized plan. Critical technical fixes begin and we establish your search and AI visibility baseline.",
+  },
+  {
+    when: "Months 2–3",
+    text: "Foundations are in place. Early movement in impressions and longer-tail searches is common, though not guaranteed, and varies by site.",
+  },
+  {
+    when: "Months 4–6",
+    text: "Content and authority work starts to compound. Trends in organic traffic, enquiries and AI visibility become clearer.",
+  },
+  {
+    when: "6–12 months",
+    text: "In competitive markets, this is typically when the most meaningful gains become visible. SEO is a long-term investment.",
+  },
 ];
 
-const timeline = [
-  { when: "First month", what: "Audit completed, roadmap agreed, tracking verified and the first technical and on-page fixes underway." },
-  { when: "Months 2–3", what: "Early movement for less competitive and long-tail searches, improved indexation, and a stronger local presence where relevant." },
-  { when: "Months 4–6", what: "Content and authority start to compound. This is typically when meaningful changes in organic traffic and enquiries become visible." },
-  { when: "6–12 months+", what: "Competitive keywords and stronger AI visibility build over time, especially in crowded markets." },
+const wontPromise = [
+  "Guaranteed #1 rankings",
+  "Guaranteed mentions or citations in ChatGPT or any AI platform",
+  "Overnight results",
+  "Fixed quotas of backlinks or articles regardless of quality",
+  "Tactics that breach search engine guidelines",
 ];
 
-const metrics = [
-  { icon: Search, title: "Search visibility", items: ["Rankings for priority keywords", "Impressions and clicks (Google Search Console)", "Local map pack presence"] },
-  { icon: Sparkles, title: "AI visibility", items: ["Brand mentions across tracked prompts", "Citations of your pages in AI answers", "Referral traffic from AI platforms"] },
-  { icon: Target, title: "Business outcomes", items: ["Organic enquiries and form submissions", "Conversion rate of landing pages", "Lead quality, where CRM data is shared"] },
-  { icon: Gauge, title: "Technical health", items: ["Indexation and crawl errors", "Core Web Vitals", "Structured data validity"] },
+const measurement = [
+  {
+    title: "Search visibility",
+    icon: Search,
+    items: [
+      "Impressions and clicks (Google Search Console)",
+      "Rankings for agreed priority searches",
+      "Organic sessions and landing pages",
+      "Local pack and map visibility",
+      "Technical health and Core Web Vitals",
+    ],
+  },
+  {
+    title: "AI search visibility",
+    icon: Sparkles,
+    items: [
+      "Presence across a defined set of buyer prompts",
+      "Accuracy of how your business is described",
+      "Citations and links to your website",
+      "Referral traffic from AI platforms, where identifiable",
+      "Share of mentions versus key competitors",
+    ],
+  },
+  {
+    title: "Business outcomes",
+    icon: BarChart3,
+    items: [
+      "Enquiries and conversions from organic search",
+      "Lead quality, with your sales team's feedback",
+      "Revenue attribution, where your data allows",
+      "Cost per acquisition compared with paid channels",
+    ],
+  },
 ];
 
-const why = [
-  { icon: Layers, title: "SEO and AI search as one strategy", body: "We don't treat AI search as a gimmick bolted onto SEO. Both are planned together on the same technical and content foundations." },
-  { icon: ShieldCheck, title: "Honest, durable methods", body: "No guaranteed rankings, no link schemes, no hidden keyword stuffing or misleading schema. Methods designed to hold up as algorithms change." },
-  { icon: Target, title: "Commercial focus", body: "We prioritise searches and prompts that lead to enquiries, not vanity traffic, and report on what matters to your pipeline." },
-  { icon: Users, title: "More than an SEO vendor", body: "If search success exposes gaps in follow-up, CRM or customer operations, our other divisions can help close them." },
+const whyUs = [
+  { title: "SEO and AI search, one strategy", text: "We plan both together so your investment builds one set of compounding assets." },
+  { title: "Senior thinking, practical delivery", text: "Strategy is tied to commercial priorities, and implementation is done properly, not just recommended." },
+  { title: "Honest about uncertainty", text: "AI search is evolving quickly. We tell you what is known, what is likely, and what is still speculation." },
+  { title: "Built to grow with you", text: "When search creates demand, our sales, support and automation teams can help you handle it." },
 ];
 
-const faqs = [
-  { q: "What is the difference between GEO and AEO?", a: "They are closely related terms. Generative Engine Optimization (GEO) usually refers to visibility in AI-generated answers from tools like ChatGPT, Gemini and Google's AI features. Answer Engine Optimization (AEO) refers to being the source of direct answers, including featured snippets, voice assistants and answer engines like Perplexity. We treat them as one discipline: AI Search Optimization." },
-  { q: "Can you guarantee that ChatGPT will recommend my business?", a: "No. Nobody can guarantee what an AI platform says. Their answers vary by prompt, user, location and over time. What we can do is improve the factors that make your business easier to find, understand and trust, and measure how your visibility changes." },
-  { q: "Does AI Search Optimization replace SEO?", a: "No. AI search features draw heavily on web content that is crawlable, relevant and credible, which is what good SEO produces. AI Search Optimization is an additional layer on top of strong technical SEO and high-quality content, not a replacement." },
-  { q: "How long before we see results?", a: "Technical fixes can show an effect within weeks. Meaningful growth in organic traffic and enquiries usually takes three to six months, and longer in competitive markets. We agree realistic milestones at the start." },
-  { q: "Do you write the content?", a: "Yes, content optimisation and production are included from the Momentum package upward. We work with your team to ensure accuracy and that the content reflects your real expertise." },
-  { q: "Will you need access to our website?", a: "Ideally, yes: editor access to your CMS, plus Google Search Console and Google Analytics. Where you have a developer, we can provide clear specifications instead of making changes directly." },
+const seoFaqs: FAQItem[] = [
+  {
+    question: "What's the difference between GEO, AEO and AI Search Optimization?",
+    answer:
+      "They describe overlapping ideas. Generative Engine Optimization (GEO) focuses on visibility in AI-generated answers; Answer Engine Optimization (AEO) focuses on providing direct, well-structured answers that search and AI systems can use. We use AI Search Optimization as the umbrella term for both.",
+  },
+  {
+    question: "Can you get my business recommended by ChatGPT?",
+    answer:
+      "No one can guarantee that. AI platforms decide what to include in their answers, and responses vary by prompt and user. What we can do is improve the signals these systems rely on: accessible, clear, accurate information about your business, useful content and credible third-party mentions. Then we track whether your visibility improves.",
+  },
+  {
+    question: "Does AI Search Optimization replace SEO?",
+    answer:
+      "No. AI Search Optimization is an additional layer built on top of technical SEO and quality content. Many AI search experiences retrieve information from the web and search indexes, so weak SEO foundations limit what AI optimization can achieve.",
+  },
+  {
+    question: "Should we allow or block AI crawlers?",
+    answer:
+      "It depends on your goals. Several AI companies operate different crawlers for search features and for model training, and they can often be controlled separately. We'll review your current robots.txt and CDN settings and explain the trade-offs so you can make an informed decision.",
+  },
+  {
+    question: "Does structured data guarantee rich results or AI citations?",
+    answer:
+      "No. Structured data helps search engines and other systems interpret your content, but platforms decide whether to display rich results or reference a source. We only add markup that accurately reflects visible content.",
+  },
+  {
+    question: "Do you need access to our website?",
+    answer:
+      "To implement changes, yes, usually editor or developer access to your CMS, plus Google Search Console and analytics. If you have your own developers, we can provide clear specifications for them instead.",
+  },
+  {
+    question: "How do you build links and authority?",
+    answer:
+      "Through relevant, legitimate activity: digital PR, useful resources, industry relationships, directories that matter in your sector, and partnerships. We don't buy links or use private blog networks.",
+  },
 ];
+
+/* ─────────────────────────── Page ─────────────────────────── */
 
 export default function SeoAiSearchPage() {
   return (
     <>
-      <JsonLd
-        data={serviceLd({
-          name: "SEO & AI Search Optimization",
-          description: "Search engine optimisation and AI Search Optimization (GEO/AEO) for businesses in the UK, US, Canada and Australia.",
-          path: PATH,
-          serviceType: ["Search Engine Optimization", "Generative Engine Optimization", "Answer Engine Optimization", "Technical SEO", "Local SEO"],
-          offers: plans.map((p) => ({ name: p.name, price: p.price })),
-        })}
-      />
       <PageHero
-        eyebrow="SEO & AI Search Optimization"
-        title={<>Be found in Google. <span className="serif-accent text-signal">Be referenced by AI.</span></>}
-        lede="Your buyers search Google, check Maps and increasingly ask ChatGPT, Perplexity and Gemini for recommendations. We help your business appear, and earn trust, across all of them, with methods built to last."
-        crumbs={[
-          { name: "Services", path: "/services/" },
+        breadcrumbs={[
+          { name: "Services", path: ROUTES.services },
           { name: "SEO & AI Search Optimization", path: PATH },
         ]}
-        aside={
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/10">
-            {[
-              ["Packages from", "$499/mo"],
-              ["Reporting", "Monthly"],
-              ["Typical traction", "3–6 months"],
-              ["Guaranteed rankings", "Never"],
-            ].map(([k, v]) => (
-              <div key={k} className="bg-ink p-5">
-                <dt className="font-mono text-[10.5px] tracking-[0.12em] text-mist uppercase">{k}</dt>
-                <dd className="mt-2 text-[22px] font-semibold text-white">{v}</dd>
-              </div>
-            ))}
-          </dl>
+        eyebrow="Visibility · SEO & AI Search Optimization"
+        title={
+          <>
+            Be found on Google.
+            <br className="hidden sm:block" /> <span className="text-accent-300">Be understood by AI.</span>
+          </>
         }
-      >
-        <CtaButtons dark primary={ctas.assessmentLong} secondary={ctas.discovery} />
-      </PageHero>
-
-      {/* Jump nav */}
-      <nav aria-label="On this page" className="sticky top-[72px] z-30 border-b border-line bg-white/95 backdrop-blur">
-        <div className="container-x">
-          <ul className="-mx-2 flex gap-1 overflow-x-auto py-3 text-[14px] whitespace-nowrap [scrollbar-width:none]">
-            {toc.map((t) => (
-              <li key={t.id}>
-                <a href={`#${t.id}`} className="block rounded-sm px-2.5 py-1.5 text-slate-ink transition-colors hover:bg-paper hover:text-ink">
-                  {t.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
-
-      {/* What is SEO */}
-      <section id="what-is-seo" className="section">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-          <SectionHeading
-            eyebrow="Traditional SEO"
-            title="What is search engine optimisation?"
-            lede="SEO is the work of making your website the best, most accessible answer for the searches your customers make, so search engines rank it prominently and people click through."
-          />
-          <div className="grid gap-4 sm:grid-cols-2">
-            {seoPillars.map((p) => (
-              <div key={p.title} className="card p-6" data-reveal>
-                <p.icon className="size-5 text-signal-ink" aria-hidden />
-                <h3 className="mt-4 text-[18px] font-semibold">{p.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-slate-ink">{p.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* What is AI Search Optimization */}
-      <section id="what-is-ai-search" className="on-dark section bg-ink text-white">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
-          <SectionHeading
-            eyebrow="AI Search Optimization (GEO / AEO)"
-            title="What is AI Search Optimization?"
-            lede="AI Search Optimization makes your business easier for AI assistants and answer engines to find, understand, trust and mention when people ask questions about your products, services or industry."
-          />
-          <div className="space-y-6 text-[16.5px] leading-relaxed text-[#c7cdd8]" data-reveal>
-            <p>
-              You may see it called <strong className="text-white">GEO</strong> (Generative Engine Optimization) or <strong className="text-white">AEO</strong> (Answer Engine Optimization). The goal is the same: when someone asks an AI tool &ldquo;who are the best providers of X in Y?&rdquo; or &ldquo;how do I solve Z?&rdquo;, your business is part of the answer.
-            </p>
-            <p>AI assistants generally draw on two things: what their underlying model learned during training, and information retrieved from the web when the question is asked. Both favour businesses that are:</p>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {[
-                "Accessible to search and AI crawlers",
-                "Clear and consistent about who they are",
-                "Genuinely helpful on the topics buyers ask about",
-                "Mentioned and recommended by credible sources",
-              ].map((t) => (
-                <li key={t} className="flex gap-3 rounded-[var(--radius-card)] border border-white/10 bg-white/[0.03] p-4 text-[15px] text-white">
-                  <Check className="mt-0.5 size-4 shrink-0 text-signal" aria-hidden /> {t}
+        lead="Your customers search on Google and, increasingly, ask AI assistants such as ChatGPT and Perplexity for recommendations. We help your business become visible, credible and easy to choose in both, without shortcuts or false promises."
+        actions={
+          <>
+            <ButtonLink href={SECONDARY_CTA.href} size="lg" arrow>
+              {SECONDARY_CTA.label}
+            </ButtonLink>
+            <ButtonLink href={ROUTES.pricing} size="lg" variant="secondary-dark">
+              View pricing
+            </ButtonLink>
+          </>
+        }
+        aside={
+          <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm">
+            <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400">Where buyers discover businesses</p>
+            </div>
+            <ul className="divide-y divide-white/[0.07]">
+              {landscape.map((l) => (
+                <li key={l.name} className="flex items-center justify-between gap-4 px-6 py-4">
+                  <span>
+                    <span className="block text-[15px] font-semibold text-white">{l.name}</span>
+                    <span className="mt-0.5 block text-[13px] text-slate-400">{l.shows}</span>
+                  </span>
+                  <span
+                    className={cn(
+                      "shrink-0 rounded px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ring-1 ring-inset",
+                      l.layer === "SEO" && "text-slate-300 ring-white/15",
+                      l.layer === "AI" && "bg-accent-500/10 text-accent-300 ring-accent-400/30",
+                      l.layer === "SEO + AI" && "bg-white/[0.06] text-accent-200 ring-white/20",
+                    )}
+                  >
+                    {l.layer}
+                  </span>
                 </li>
               ))}
             </ul>
-            <p className="text-[14.5px] text-mist">
-              AI Search Optimization is an additional layer on top of technical SEO and high-quality content. It is not a shortcut, and it doesn&apos;t replace either.
+          </div>
+        }
+      />
+
+      {/* ── The landscape has changed ── */}
+      <Section aria-labelledby="landscape-heading">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              id="landscape-heading"
+              eyebrow="The changing search landscape"
+              title="Search hasn't disappeared. It has multiplied."
+            />
+          </div>
+          <div data-reveal className="space-y-5 text-base leading-relaxed text-slate-600 sm:text-lg lg:col-span-7 lg:pt-10">
+            <p>
+              For two decades, being found online mostly meant ranking on Google. Today, a buyer might start with a Google search,
+              read an AI Overview, ask ChatGPT to compare providers, and check reviews before ever visiting your website.
+            </p>
+            <p>
+              Each of these tools works differently, but they share a dependency: they need to find, understand and trust
+              information about your business. If that information is missing, unclear or inconsistent, you&apos;re less likely to
+              be shown, and more likely to be described inaccurately when you are.
+            </p>
+            <p className="font-medium text-navy-950">
+              That&apos;s why we treat SEO and AI Search Optimization as one discipline with two outputs: rankings in search
+              results, and accurate presence in AI-generated answers.
             </p>
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* Why both */}
-      <section id="why-both" className="section">
-        <div className="container-x">
-          <SectionHeading
-            eyebrow="Why it matters"
-            title="Why businesses need both."
-            lede="Your buyers don't use one channel. They might ask an AI assistant for a shortlist, Google each name, check reviews on Maps and then visit your website. If you're missing at any stage, a competitor fills the gap."
-          />
-          <div className="mt-12 grid gap-4 md:hidden">
-            {comparison.map((r) => (
-              <div key={r.k} className="card p-5">
-                <p className="font-semibold">{r.k}</p>
-                <p className="mt-3 font-mono text-[10.5px] tracking-[0.12em] text-mist uppercase">Traditional SEO</p>
-                <p className="mt-1 text-[15px] text-slate-ink">{r.seo}</p>
-                <p className="mt-3 font-mono text-[10.5px] tracking-[0.12em] text-signal-ink uppercase">AI Search Optimization</p>
-                <p className="mt-1 text-[15px] text-slate-ink">{r.ai}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-12 hidden overflow-x-auto rounded-[var(--radius-card)] border border-line md:block" data-reveal>
-            <table className="w-full min-w-[720px] border-collapse text-left text-[15px]">
-              <caption className="sr-only">Comparison of traditional SEO and AI Search Optimization</caption>
-              <thead>
-                <tr className="bg-paper">
-                  <th scope="col" className="w-[22%] p-5 font-mono text-[11px] font-medium tracking-[0.12em] text-mist uppercase"> </th>
-                  <th scope="col" className="p-5 text-[16px] font-semibold">Traditional SEO</th>
-                  <th scope="col" className="p-5 text-[16px] font-semibold">AI Search Optimization</th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparison.map((r) => (
-                  <tr key={r.k} className="border-t border-line align-top">
-                    <th scope="row" className="p-5 font-semibold">{r.k}</th>
-                    <td className="p-5 text-slate-ink">{r.seo}</td>
-                    <td className="p-5 text-slate-ink">{r.ai}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+      {/* ── Definitions ── */}
+      <Section tone="sand" aria-labelledby="definitions-heading">
+        <SectionHeading
+          id="definitions-heading"
+          eyebrow="The two disciplines"
+          title="Traditional SEO and AI Search Optimization, explained"
+          align="center"
+          className="mx-auto"
+        />
+        <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <article data-reveal className="flex flex-col rounded-2xl border border-sand-200 bg-white p-8 sm:p-10">
+            <span className="flex size-12 items-center justify-center rounded-lg bg-navy-950 text-white">
+              <Search className="size-6" aria-hidden="true" strokeWidth={1.75} />
+            </span>
+            <h3 className="mt-6 text-2xl font-bold tracking-tight">What is traditional SEO?</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-slate-600 sm:text-base">
+              Search Engine Optimization improves your website so search engines can crawl it, understand it and rank it for
+              the searches your customers make. It is the foundation of organic visibility.
+            </p>
+            <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500">Core pillars</p>
+            <CheckList
+              className="mt-4"
+              items={[
+                "Technical SEO: crawling, indexing, speed, mobile, structure",
+                "On-page and content: relevant pages that answer real searches",
+                "Authority: links and mentions from reputable sources",
+                "Local SEO: maps, Business Profile and local listings",
+              ]}
+            />
+          </article>
+          <article data-reveal className="flex flex-col rounded-2xl border border-navy-900 bg-navy-950 p-8 text-slate-300 sm:p-10">
+            <span className="flex size-12 items-center justify-center rounded-lg bg-accent-500 text-navy-950">
+              <Sparkles className="size-6" aria-hidden="true" strokeWidth={1.75} />
+            </span>
+            <h3 className="mt-6 text-2xl font-bold tracking-tight text-white">What is AI Search Optimization?</h3>
+            <p className="mt-3 text-[15px] leading-relaxed sm:text-base">
+              AI Search Optimization, also called GEO (Generative Engine Optimization) or AEO (Answer Engine Optimization),
+              improves how AI-powered search experiences find, understand and reference your business when they generate answers.
+            </p>
+            <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500">Core pillars</p>
+            <CheckList
+              tone="dark"
+              className="mt-4"
+              items={[
+                "Entity clarity: who you are, what you do, where and for whom",
+                "Answer-ready content: direct, specific, well-structured answers",
+                "Consistency: the same facts across your site, profiles and directories",
+                "Credibility: genuine mentions, reviews and coverage from trusted sources",
+              ]}
+            />
+          </article>
         </div>
-      </section>
+      </Section>
 
-      {/* Landscape */}
-      <section id="landscape" className="section bg-paper">
-        <div className="container-x">
-          <SectionHeading
-            eyebrow="The changing search landscape"
-            title="Where Google, ChatGPT, Perplexity and others fit."
-            lede="Search is no longer a single results page. Each platform surfaces information differently, but they share a dependence on accessible, credible web content."
-          />
-          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {platforms.map((p) => (
-              <div key={p.name} className="card p-7" data-reveal>
-                <p.icon className="size-6 text-ink" aria-hidden />
-                <h3 className="t-3 mt-5">{p.name}</h3>
-                <p className="mt-3 text-[15.5px] text-slate-ink">{p.body}</p>
-              </div>
-            ))}
-            <div className="flex flex-col justify-between rounded-[var(--radius-card)] bg-ink p-7 text-white" data-reveal>
-              <p className="text-[18px] leading-snug font-semibold">The common thread: platforms reward businesses that are easy to verify and genuinely useful.</p>
-              <Link href={ctas.assessment.href} className="link-arrow mt-6 text-[15px] text-white hover:text-signal">
-                See where you stand <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* What we do */}
-      <section id="what-we-do" className="section">
-        <div className="container-x">
-          <SectionHeading eyebrow="What we actually do" title="The work behind better visibility." lede="Every engagement is prioritised around your goals, but these are the workstreams we draw from." />
-          <div className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
-            {workstreams.map((w) => (
-              <div key={w.title} className="bg-white p-7" data-reveal>
-                <w.icon className="size-5 text-signal-ink" aria-hidden />
-                <h3 className="mt-5 text-[18px] font-semibold">{w.title}</h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-slate-ink">{w.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Methodology */}
-      <section id="methodology" className="on-dark section bg-navy-900 text-white">
-        <div className="container-x">
-          <SectionHeading eyebrow="Delivery methodology" title="How an engagement runs." lede="A clear sequence, so the right things happen first and every month builds on the last." />
-          <ol className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {methodology.map((m) => (
-              <li key={m.phase} className="relative rounded-[var(--radius-card)] border border-white/10 bg-white/[0.03] p-7" data-reveal>
-                <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.12em] uppercase">
-                  <span className="text-signal">{m.phase}</span>
-                  <span className="text-mist">{m.when}</span>
+      {/* ── Comparison table ── */}
+      <Section aria-labelledby="compare-heading">
+        <SectionHeading
+          id="compare-heading"
+          eyebrow="Side by side"
+          title="How SEO and AI Search Optimization compare"
+          lead="Different outputs, shared foundations. That's why we deliver them as one integrated strategy."
+        />
+        {/* Small screens: one card per aspect instead of a sideways-scrolling table. */}
+        <div data-reveal className="mt-10 space-y-4 sm:hidden">
+          {comparison.map((row) => (
+            <div key={row.label} className="rounded-xl border border-sand-200 bg-white p-5">
+              <h3 className="text-base font-semibold text-navy-950">{row.label}</h3>
+              <dl className="mt-3 space-y-3 text-[15px] leading-relaxed">
+                <div>
+                  <dt className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500">
+                    <Search className="size-3.5" aria-hidden="true" /> Traditional SEO
+                  </dt>
+                  <dd className="mt-1 text-slate-600">{row.seo}</dd>
                 </div>
-                <h3 className="t-3 mt-6">{m.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-[#b5bdcc]">{m.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Timelines */}
-      <section id="timelines" className="section">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-          <div>
-            <SectionHeading eyebrow="Realistic expectations" title="What to expect, and when." />
-            <div className="mt-8 space-y-4 text-[16px] text-slate-ink" data-reveal>
-              <p>SEO compounds. Timelines depend on your starting point, your competition and how much is invested in content and authority.</p>
-              <p className="font-semibold text-ink">What affects speed:</p>
-              <ul className="space-y-2">
-                {["The technical health and age of your website", "How competitive your market and keywords are", "How quickly changes can be implemented", "The volume and quality of content and authority work"].map((t) => (
-                  <li key={t} className="flex gap-3">
-                    <span className="mt-[11px] h-[2px] w-3 shrink-0 bg-signal" aria-hidden />
-                    {t}
-                  </li>
-                ))}
-              </ul>
+                <div>
+                  <dt className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-accent-700">
+                    <Sparkles className="size-3.5" aria-hidden="true" /> AI Search Optimization
+                  </dt>
+                  <dd className="mt-1 text-slate-600">{row.ai}</dd>
+                </div>
+              </dl>
             </div>
-          </div>
-          <ol className="relative border-l border-line pl-8" data-reveal>
-            {timeline.map((t) => (
-              <li key={t.when} className="relative pb-10 last:pb-0">
-                <span className="absolute top-1.5 -left-[37px] size-[9px] rounded-full bg-signal ring-4 ring-white" aria-hidden />
-                <p className="font-mono text-[12px] tracking-[0.12em] text-signal-ink uppercase">{t.when}</p>
-                <p className="mt-2 text-[17px] text-ink">{t.what}</p>
-              </li>
-            ))}
-            <li className="mt-2 rounded-[var(--radius-card)] bg-paper p-5 text-[14.5px] text-slate-ink">
-              These are typical patterns, not promises. We will never guarantee specific rankings, traffic or AI citations.
-            </li>
-          </ol>
+          ))}
         </div>
-      </section>
+        <div data-reveal className="relative mt-12 hidden overflow-x-auto rounded-xl border border-sand-200 sm:block">
+          <table className="w-full min-w-[640px] border-collapse text-left text-[15px]">
+            <caption className="sr-only">Comparison of traditional SEO and AI Search Optimization</caption>
+            <thead>
+              <tr className="bg-sand-50">
+                <th scope="col" className="w-1/5 px-6 py-4 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500">
+                  <span className="sr-only">Aspect</span>
+                </th>
+                <th scope="col" className="px-6 py-4 font-display text-base font-bold text-navy-950">
+                  <span className="flex items-center gap-2">
+                    <Search className="size-4 text-slate-500" aria-hidden="true" /> Traditional SEO
+                  </span>
+                </th>
+                <th scope="col" className="px-6 py-4 font-display text-base font-bold text-navy-950">
+                  <span className="flex items-center gap-2">
+                    <Sparkles className="size-4 text-accent-600" aria-hidden="true" /> AI Search Optimization
+                  </span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.map((row) => (
+                <tr key={row.label} className="border-t border-sand-200 align-top">
+                  <th scope="row" className="px-6 py-5 text-sm font-semibold text-navy-950">
+                    {row.label}
+                  </th>
+                  <td className="px-6 py-5 text-slate-600">{row.seo}</td>
+                  <td className="px-6 py-5 text-slate-600">{row.ai}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Section>
 
-      {/* Measurement */}
-      <section id="measurement" className="section bg-paper">
-        <div className="container-x">
-          <SectionHeading eyebrow="How we measure performance" title="Reporting that connects work to outcomes." lede="Every month you see what we did, what changed and what we will focus on next, using data from Google Search Console, Google Analytics, your CRM where shared, and AI visibility tracking." />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {metrics.map((m) => (
-              <div key={m.title} className="card p-7" data-reveal>
-                <m.icon className="size-5 text-signal-ink" aria-hidden />
-                <h3 className="mt-5 text-[18px] font-semibold">{m.title}</h3>
-                <ul className="mt-4 space-y-2.5 text-[15px] text-slate-ink">
-                  {m.items.map((i) => (
-                    <li key={i} className="flex gap-2.5">
-                      <Check className="mt-1 size-3.5 shrink-0 text-ink" aria-hidden /> {i}
+      {/* ── Why both ── */}
+      <Section tone="dark" className="overflow-hidden" aria-labelledby="why-both-heading">
+        <Aurora />
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              id="why-both-heading"
+              tone="dark"
+              eyebrow="Why businesses need both"
+              title="AI search is an additional layer, not a replacement"
+              lead="It's tempting to treat AI search as a separate channel with its own shortcuts. In practice, the businesses that do well in AI answers tend to be the ones with strong search foundations."
+            />
+          </div>
+          <div className="grid gap-5 lg:col-span-7">
+            {[
+              {
+                icon: Bot,
+                title: "AI search draws on the web",
+                text: "Many AI search experiences retrieve live web content and use search indexes. Pages that are hard to crawl or understand are at a disadvantage everywhere.",
+              },
+              {
+                icon: Search,
+                title: "High-intent searches still click",
+                text: "AI answers can resolve simple questions without a click. But buyers comparing providers, checking prices or looking locally still visit websites to decide.",
+              },
+              {
+                icon: Building2,
+                title: "Trust signals are shared",
+                text: "Authority, accurate information and genuine reputation influence both search rankings and whether AI systems treat your business as a credible source.",
+              },
+            ].map((item, i) => (
+              <div
+                key={item.title}
+                data-reveal
+                style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}
+                className="flex gap-5 rounded-xl border border-white/10 bg-white/[0.03] p-6"
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent-500/10 text-accent-300">
+                  <item.icon className="size-5" aria-hidden="true" strokeWidth={1.85} />
+                </span>
+                <div>
+                  <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-slate-400">{item.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* ── What we do ── */}
+      <Section aria-labelledby="deliverables-heading">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <SectionHeading
+            id="deliverables-heading"
+            eyebrow="What we actually do"
+            title="The work behind your visibility"
+            lead="A clear view of the activities involved. The mix and depth depend on your package and the priorities identified in your audit."
+          />
+          <div data-reveal className="shrink-0">
+            <ArrowLink href={ROUTES.pricing}>Compare packages</ArrowLink>
+          </div>
+        </div>
+        <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          {deliverables.map((d, i) => (
+            <div key={d.title} data-reveal style={{ "--reveal-delay": `${(i % 5) * 60}ms` } as React.CSSProperties}>
+              <span className="flex size-10 items-center justify-center rounded-lg bg-accent-50 text-accent-700">
+                <d.icon className="size-5" aria-hidden="true" strokeWidth={1.85} />
+              </span>
+              <h3 className="mt-4 text-base font-bold tracking-tight">{d.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{d.description}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* ── Methodology ── */}
+      <Section tone="sand" aria-labelledby="method-heading">
+        <SectionHeading
+          id="method-heading"
+          eyebrow="Delivery methodology"
+          title="How an engagement unfolds"
+          lead="Indicative timings. Actual sequencing depends on your website, your market and your package, and is confirmed in your roadmap."
+        />
+        <ol className="relative mt-14 grid grid-cols-1 gap-5 lg:grid-cols-5">
+          <span aria-hidden="true" className="absolute left-0 right-0 top-[2.15rem] hidden h-px bg-sand-300 lg:block" />
+          {phases.map((p, i) => (
+            <li key={p.title} data-reveal style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties} className="relative">
+              <span className="relative z-10 flex size-[4.3rem] items-center justify-center rounded-full border border-sand-300 bg-white font-mono text-sm font-semibold text-navy-950">
+                0{i + 1}
+              </span>
+              <div className="mt-5 rounded-xl border border-sand-200 bg-white p-5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent-700">{p.when}</p>
+                <h3 className="mt-2 text-lg font-bold">{p.title}</h3>
+                <ul className="mt-3 space-y-1.5 text-sm text-slate-600">
+                  {p.points.map((pt) => (
+                    <li key={pt} className="flex gap-2">
+                      <Check className="mt-0.5 size-3.5 shrink-0 text-accent-600" aria-hidden="true" strokeWidth={3} />
+                      {pt}
                     </li>
                   ))}
                 </ul>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
-      {/* Why OPERZAA */}
-      <section id="why-operzaa" className="section">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-          <div>
-            <SectionHeading eyebrow="Why OPERZAA" title="A growth partner, not just an SEO vendor." />
-            <div className="mt-8" data-reveal>
-              <CtaButtons secondary={null} />
+      {/* ── Realistic expectations ── */}
+      <Section aria-labelledby="expect-heading">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <SectionHeading
+              id="expect-heading"
+              eyebrow="Realistic expectations"
+              title="What to expect, and when"
+              lead="SEO compounds over time. Here's a typical pattern. Your own timeline depends on your starting point, competition and investment."
+            />
+            <ol className="mt-12 space-y-0 border-l border-sand-300">
+              {expectations.map((e, i) => (
+                <li key={e.when} data-reveal style={{ "--reveal-delay": `${i * 70}ms` } as React.CSSProperties} className="relative pb-9 pl-8 last:pb-0">
+                  <span aria-hidden="true" className="absolute -left-[5px] top-1.5 size-2.5 rounded-full bg-accent-500 ring-4 ring-white" />
+                  <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent-700">{e.when}</p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-slate-700 sm:text-base">{e.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <aside data-reveal className="lg:col-span-5">
+            <div className="rounded-2xl border border-sand-200 bg-sand-50 p-8">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-white text-navy-950 ring-1 ring-sand-200">
+                <Ban className="size-5" aria-hidden="true" strokeWidth={1.85} />
+              </span>
+              <h3 className="mt-5 text-xl font-bold">What we will never promise</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
+                If a provider promises any of these, be cautious. No one controls search engine or AI platform results.
+              </p>
+              <ul className="mt-6 space-y-3">
+                {wontPromise.map((w) => (
+                  <li key={w} className="flex items-start gap-3 text-[15px] text-slate-700">
+                    <Minus className="mt-1 size-4 shrink-0 text-slate-400" aria-hidden="true" strokeWidth={2.5} />
+                    {w}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </Section>
+
+      {/* ── Measurement ── */}
+      <Section tone="sand" aria-labelledby="measure-heading">
+        <SectionHeading
+          id="measure-heading"
+          eyebrow="How we measure performance"
+          title="Reporting that connects visibility to revenue"
+          lead="Every month you'll see what we did, what changed, and what it means for your business, across three layers of measurement."
+        />
+        <div className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3">
+          {measurement.map((m, i) => (
+            <div
+              key={m.title}
+              data-reveal
+              style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}
+              className={cn(
+                "rounded-xl border p-7",
+                i === 1 ? "border-navy-900 bg-navy-950 text-slate-300" : "border-sand-200 bg-white",
+              )}
+            >
+              <span
+                className={cn(
+                  "flex size-10 items-center justify-center rounded-lg",
+                  i === 1 ? "bg-accent-500/10 text-accent-300" : "bg-accent-50 text-accent-700",
+                )}
+              >
+                <m.icon className="size-5" aria-hidden="true" strokeWidth={1.85} />
+              </span>
+              <h3 className={cn("mt-5 text-lg font-bold", i === 1 && "text-white")}>{m.title}</h3>
+              <ul className="mt-4 space-y-2.5 text-[15px]">
+                {m.items.map((it) => (
+                  <li key={it} className="flex gap-2.5">
+                    <Check className={cn("mt-1 size-3.5 shrink-0", i === 1 ? "text-accent-400" : "text-accent-600")} aria-hidden="true" strokeWidth={3} />
+                    <span className={i === 1 ? "text-slate-200" : "text-slate-700"}>{it}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p data-reveal className="mt-8 max-w-3xl text-sm leading-relaxed text-slate-500">
+          A note on AI visibility measurement: AI answers vary by prompt, platform, location and user. We measure by sampling an
+          agreed set of buyer prompts on a regular schedule and tracking trends over time. Treat these results as directional
+          indicators rather than precise rankings.
+        </p>
+      </Section>
+
+      {/* ── Why OPERZAA ── */}
+      <Section aria-labelledby="why-heading">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeading id="why-heading" eyebrow="Why OPERZAA" title="A suitable partner for long-term visibility" />
+            <div data-reveal className="mt-8">
+              <ArrowLink href={ROUTES.about}>About our approach</ArrowLink>
             </div>
           </div>
-          <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
-            {why.map((w) => (
-              <div key={w.title} className="border-t border-ink/15 pt-6" data-reveal>
-                <w.icon className="size-5 text-signal-ink" aria-hidden />
-                <h3 className="mt-4 text-[19px] font-semibold">{w.title}</h3>
-                <p className="mt-2 text-[15.5px] text-slate-ink">{w.body}</p>
+          <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:col-span-8">
+            {whyUs.map((w, i) => (
+              <div key={w.title} data-reveal style={{ "--reveal-delay": `${(i % 2) * 70}ms` } as React.CSSProperties} className="border-t border-sand-200 pt-6">
+                <h3 className="text-lg font-bold">{w.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{w.text}</p>
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* Pricing teaser */}
-      <section className="section-tight bg-paper">
-        <div className="container-x">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading eyebrow="Pricing" title="Clear monthly packages." />
-            <Link href="/pricing/" className="link-arrow shrink-0">
-              Compare packages <ArrowRight className="size-4" aria-hidden />
+      {/* ── Pricing teaser ── */}
+      <Section tone="sand" aria-labelledby="packages-heading">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <SectionHeading
+            id="packages-heading"
+            eyebrow={`${PACKAGE_LINE} packages`}
+            title="Clear monthly pricing"
+            lead="Three packages for different stages of growth. Advertising spend, major website development and specialist third-party costs are separate."
+          />
+          <div data-reveal className="shrink-0">
+            <ButtonLink href={ROUTES.pricing} variant="navy" arrow>
+              Full pricing & comparison
+            </ButtonLink>
+          </div>
+        </div>
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {pricingTiers.map((t, i) => (
+            <Link
+              key={t.id}
+              href={`${ROUTES.pricing}#${t.id}`}
+              data-reveal
+              style={{ "--reveal-delay": `${i * 70}ms` } as React.CSSProperties}
+              className={cn(
+                "group flex flex-col rounded-xl border p-7 transition-colors",
+                t.recommended ? "border-navy-900 bg-navy-950 text-slate-300 hover:border-accent-500/60" : "border-sand-200 bg-white hover:border-navy-950/25",
+              )}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <p className={cn("font-display text-lg font-bold", t.recommended ? "text-white" : "text-navy-950")}>{t.name}</p>
+                {t.recommended && (
+                  <span className="rounded bg-accent-500 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-navy-950">
+                    Recommended
+                  </span>
+                )}
+              </div>
+              <p className="mt-4">
+                <span className={cn("font-display text-4xl font-extrabold tracking-tight", t.recommended ? "text-white" : "text-navy-950")}>
+                  {formatPrice(t.price)}
+                </span>
+                <span className={t.recommended ? "text-slate-400" : "text-slate-500"}>{t.cadence}</span>
+              </p>
+              <p className={cn("mt-3 text-sm", t.recommended ? "text-slate-300" : "text-slate-600")}>{t.audience}</p>
             </Link>
+          ))}
+        </div>
+        <p data-reveal className="mt-6 text-sm text-slate-500">
+          Need multiple locations, markets or a combined program?{" "}
+          <Link href={contactHref({ service: "seo-ai-search", pkg: "custom" })} className="font-medium text-accent-700 hover:underline">
+            Ask for a custom proposal
+          </Link>
+          .
+        </p>
+      </Section>
+
+      {/* ── FAQ ── */}
+      <Section aria-labelledby="faq-heading">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeading id="faq-heading" eyebrow="FAQ" title="SEO & AI search questions, answered" />
+            <div data-reveal className="mt-8 rounded-xl border border-sand-200 bg-sand-50 p-6">
+              <Eyebrow className="mb-3">Insights</Eyebrow>
+              <p className="text-[15px] text-slate-700">Read our guide on how SEO and AI Search Optimization differ.</p>
+              <ArrowLink href="/insights/seo-vs-ai-search-optimization" className="mt-4">
+                SEO vs AI Search Optimization
+              </ArrowLink>
+            </div>
           </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {plans.map((p) => (
-              <Link key={p.id} href={`/pricing/#${p.id}`} className={`card card-hover p-7 ${p.featured ? "border-ink" : ""}`} data-reveal>
-                <div className="flex items-center justify-between">
-                  <p className="font-semibold">{p.name}</p>
-                  {p.featured && <span className="rounded-sm bg-signal px-2 py-0.5 font-mono text-[10px] tracking-[0.1em] text-ink uppercase">Recommended</span>}
-                </div>
-                <p className="mt-4">
-                  <span className="text-[34px] font-semibold tracking-tight">${p.price.toLocaleString("en-US")}</span>
-                  <span className="text-slate-ink">/month</span>
-                </p>
-                <p className="mt-2 text-[14.5px] text-slate-ink">{p.forWho}</p>
-              </Link>
-            ))}
+          <div className="lg:col-span-8">
+            <FAQList items={seoFaqs} withSchema />
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* FAQ */}
-      <section id="faq" className="section">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.7fr]">
-          <SectionHeading eyebrow="FAQ" title="SEO & AI search questions, answered." />
-          <FaqList faqs={faqs} />
-        </div>
-      </section>
+      <CTASection
+        eyebrow="Free visibility assessment"
+        title="Find out how visible your business really is"
+        body="We'll review your technical SEO, search visibility, content, local presence, AI search visibility and competitor positioning, then share the opportunities we find."
+        primary={SECONDARY_CTA}
+        secondary={PRIMARY_CTA}
+      />
 
-      <CtaBand
-        title={<>Find out how visible you are in Google <span className="serif-accent text-signal">and AI search.</span></>}
-        body="Request a free website visibility assessment. We'll review your technical SEO, search presence, content, local visibility, AI search visibility and competitors, and send you our findings."
-        primary={ctas.assessmentLong}
-        secondary={ctas.discovery}
+      <JsonLd
+        data={serviceSchema({
+          name: "SEO & AI Search Optimization",
+          description:
+            "Search engine optimization combined with AI Search Optimization (GEO/AEO) to improve visibility in Google and AI-powered search experiences.",
+          path: PATH,
+          serviceType: "Search Engine Optimization; Generative Engine Optimization; Answer Engine Optimization",
+          offers: pricingTiers.map((t) => ({ name: `${PACKAGE_LINE}: ${t.name}`, price: t.price, description: t.audience })),
+        })}
       />
     </>
   );

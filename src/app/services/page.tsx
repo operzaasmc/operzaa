@@ -1,95 +1,128 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { PageHero } from "@/components/sections/PageHero";
+import { OutcomeGrid } from "@/components/sections/Outcomes";
+import { CTASection } from "@/components/sections/CTASection";
+import { ButtonLink } from "@/components/ui/Button";
+import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/Typography";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { PRIMARY_CTA, ROUTES, SECONDARY_CTA } from "@/content/navigation";
+import { divisions } from "@/content/services";
+import { outcomeName } from "@/content/outcomes";
 import { buildMetadata } from "@/lib/seo";
-import { PageHero, CtaButtons, CtaBand, SectionHeading } from "@/components/ui";
-import { divisions, seoService } from "@/content/services";
+import { absoluteUrl } from "@/config/site";
 
 export const metadata = buildMetadata({
-  title: "Services: SEO, AI Search, Revenue Operations, CX and Automation",
+  title: "Services — Visibility, Growth & Operations",
   description:
-    "Four OPERZAA divisions: Growth & Marketing, Sales & Revenue Operations, Customer Experience & Operations, and AI & Automation, led by SEO and AI search.",
-  path: "/services/",
+    "OPERZAA's four divisions deliver visibility, growth and operations: marketing, sales and revenue operations, customer experience, and AI automation.",
+  path: ROUTES.services,
 });
 
 export default function ServicesPage() {
   return (
     <>
       <PageHero
+        breadcrumbs={[{ name: "Services", path: ROUTES.services }]}
         eyebrow="Services"
-        title={<>Everything a growing business needs to <span className="serif-accent text-signal">get found and scale.</span></>}
-        lede="Four specialist divisions under one partner. Most clients start with SEO and AI Search Optimization, then add sales, customer or automation support when growth demands it."
-        crumbs={[{ name: "Services", path: "/services/" }]}
-      >
-        <CtaButtons dark />
-      </PageHero>
+        title="Visibility, growth and operations, delivered as one system"
+        lead="Four specialist divisions organized around the outcomes you need. Start with the one that matters most now and add others as your business grows."
+        actions={
+          <>
+            <ButtonLink href={PRIMARY_CTA.href} size="lg" arrow>
+              {PRIMARY_CTA.label}
+            </ButtonLink>
+            <ButtonLink href={SECONDARY_CTA.href} size="lg" variant="secondary-dark">
+              {SECONDARY_CTA.label}
+            </ButtonLink>
+          </>
+        }
+      />
 
-      {/* Flagship */}
-      <section className="section-tight border-b border-line">
-        <div className="container-x">
-          <Link href={seoService.href} className="group card card-hover grid gap-8 overflow-hidden p-8 sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-center" data-reveal>
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-sm bg-signal-soft px-2 py-1 font-mono text-[11px] tracking-[0.12em] text-signal-ink uppercase">
-                <Sparkles className="size-3.5" aria-hidden /> Flagship service
-              </span>
-              <h2 className="t-2 mt-5">SEO &amp; AI Search Optimization</h2>
-              <p className="mt-4 max-w-xl text-[17px] text-slate-ink">
-                Rank in Google, show up in local results and become a source AI assistants can understand and reference. A single programme that covers technical SEO, content, authority and GEO/AEO.
-              </p>
-            </div>
-            <div className="flex flex-col gap-4 lg:items-end">
-              <p className="text-[15px] text-slate-ink">
-                Monthly packages from <span className="text-[28px] font-semibold text-ink">$499</span>
-              </p>
-              <span className="btn btn-dark">
-                Explore the service <ArrowRight className="arrow" aria-hidden />
-              </span>
-            </div>
-          </Link>
+      {/* Outcomes */}
+      <Section aria-labelledby="outcomes-heading">
+        <SectionHeading
+          id="outcomes-heading"
+          eyebrow="Organized around outcomes"
+          title="Start with the outcome you need"
+          lead="Every engagement is built around one or more of three outcomes, each delivered by specialist divisions working to the same commercial goals."
+        />
+        <div className="mt-14">
+          <OutcomeGrid />
         </div>
-      </section>
+      </Section>
 
-      {divisions.map((d, i) => (
-        <section key={d.slug} id={d.slug} className={`section ${i % 2 ? "bg-paper" : ""}`}>
-          <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-            <div className="lg:sticky lg:top-28 lg:self-start" data-reveal>
-              <div className="flex items-center gap-4">
-                <span className="flex size-12 items-center justify-center rounded bg-ink text-white">
-                  <d.icon className="size-6" aria-hidden />
-                </span>
-                <span className="font-mono text-[13px] text-mist">Division {d.number}</span>
+      {/* Divisions */}
+      <Section tone="sand" aria-labelledby="divisions-heading">
+        <SectionHeading
+          id="divisions-heading"
+          eyebrow="Our divisions"
+          title="Four divisions, one accountable partner"
+          lead="Each division has its own specialists and processes, and they share one goal: measurable growth for your business."
+        />
+        <div className="mt-14 divide-y divide-sand-200 border-y border-sand-200">
+          {divisions.map((d) => (
+            <article key={d.slug} data-reveal className="grid grid-cols-1 gap-8 py-12 lg:grid-cols-12 lg:gap-12">
+              <div className="lg:col-span-5">
+                <div className="flex items-center gap-4">
+                  <span className="flex size-12 items-center justify-center rounded-lg bg-navy-950 text-accent-300">
+                    <d.icon className="size-6" aria-hidden="true" strokeWidth={1.75} />
+                  </span>
+                  <span className="font-mono text-xs tracking-[0.15em] text-slate-400">DIVISION {d.number}</span>
+                  <span className="rounded bg-accent-50 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-accent-800 ring-1 ring-inset ring-accent-200">
+                    <span className="sr-only">Drives: </span>
+                    {d.drives.map(outcomeName).join(" · ")}
+                  </span>
+                </div>
+                <h3 className="mt-6 text-2xl font-bold tracking-tight sm:text-3xl">
+                  <Link href={d.href} className="hover:text-accent-700">
+                    {d.name}
+                  </Link>
+                </h3>
+                <p className="mt-3 text-base leading-relaxed text-slate-600">{d.summary}</p>
+                <Link
+                  href={d.href}
+                  className="group mt-4.5 inline-flex items-center gap-1.5 py-1.5 text-sm font-semibold text-accent-700 hover:text-navy-950"
+                >
+                  Explore {d.name}
+                  <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
               </div>
-              <h2 className="t-2 mt-6">{d.name}</h2>
-              <p className="mt-4 text-[17px] text-slate-ink">{d.summary}</p>
-              <Link href={`/services/${d.slug}/`} className="btn btn-outline mt-8">
-                Explore {d.shortName} <ArrowUpRight className="arrow" aria-hidden />
-              </Link>
-            </div>
-            <ul className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2">
-              {d.services.map((s) => (
-                <li key={s.name} className="bg-white p-6" data-reveal>
-                  <s.icon className="size-5 text-signal-ink" aria-hidden />
-                  <h3 className="mt-4 text-[17px] font-semibold">{s.name}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-slate-ink">{s.description}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ))}
-
-      <section className="section-tight border-t border-line">
-        <div className="container-x">
-          <SectionHeading
-            title="Not sure which service you need?"
-            lede="Most growth problems cross more than one area. Tell us what's happening and we'll recommend where to start, even if that's not with us."
-          />
-          <div className="mt-8" data-reveal>
-            <CtaButtons primary={{ label: "Talk to our team", href: "/contact/" }} />
-          </div>
+              <ul className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:col-span-7">
+                {d.services.map((s) => (
+                  <li key={s.name} className="flex gap-3">
+                    <s.icon className="mt-0.5 size-5 shrink-0 text-accent-600" aria-hidden="true" strokeWidth={1.85} />
+                    <span>
+                      <span className="block text-[15px] font-semibold text-navy-950">{s.name}</span>
+                      <span className="mt-1 block text-sm leading-relaxed text-slate-600">{s.description}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      <CtaBand />
+      <CTASection
+        title="Not sure where to start?"
+        body="Most growth problems have more than one possible fix. On a discovery call, we'll help you identify the one most likely to make a measurable difference first."
+      />
+
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "OPERZAA service divisions",
+          itemListElement: divisions.map((d, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: d.name,
+            url: absoluteUrl(d.href),
+          })),
+        }}
+      />
     </>
   );
 }

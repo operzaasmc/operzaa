@@ -1,53 +1,61 @@
-import { site } from "@/content/site";
-import { divisions, seoService } from "@/content/services";
+import { absoluteUrl, siteConfig } from "@/config/site";
+import { ROUTES } from "@/content/navigation";
+import { divisions } from "@/content/services";
 import { industries } from "@/content/industries";
-import { plans } from "@/content/pricing";
-import { publishedArticles } from "@/content/insights";
+import { formatPrice, PACKAGE_LINE, pricingTiers } from "@/content/pricing";
+import { outcomes } from "@/content/outcomes";
+import { articles } from "@/content/insights";
 
 export const dynamic = "force-static";
 
-/** /llms.txt: a plain-text summary of the company and main pages for AI assistants. */
+/**
+ * /llms.txt — a plain-language summary of the site for AI systems.
+ * llms.txt is an emerging, optional convention; it is not a ranking factor
+ * and there is no guarantee any platform reads it. It simply makes accurate
+ * facts about OPERZAA easy to retrieve.
+ */
 export function GET() {
-  const u = (p: string) => `${site.url}${p}`;
-  const body = `# ${site.name}
+  const { contact } = siteConfig;
+  const published = articles.filter((a) => a.status === "published");
+  const lines = [
+    `# ${siteConfig.name}`,
+    "",
+    `> ${siteConfig.tagline} ${siteConfig.description}`,
+    "",
+    "## Key facts",
+    `- Name: ${siteConfig.name} (always written in capitals)`,
+    `- What it is: a technology-enabled growth partner for businesses, not an SEO-only or marketing-only agency`,
+    `- Based in: ${siteConfig.baseCountry}`,
+    `- Primary markets served: ${siteConfig.markets.join(", ")}`,
+    `- Organized around three outcomes: ${outcomes.map((o) => `${o.name} (${o.headline.toLowerCase()})`).join("; ")}`,
+    `- Delivered through four divisions: ${divisions.map((d) => d.name).join(", ")}`,
+    `- Pricing: ${PACKAGE_LINE} packages are published (${pricingTiers.map((t) => `${t.name} ${formatPrice(t.price)}/month`).join(", ")}). Sales, customer experience and automation work is scoped individually.`,
+    "- Commitments: no guaranteed search rankings or AI citations, no link schemes or fake reviews, reporting on enquiries, pipeline, revenue and efficiency",
+    "- How to start: book a discovery call or request a free visibility assessment (a manual review, not an automated report)",
+    ...(contact.email ? [`- Email: ${contact.email}`] : []),
+    `- Information last reviewed: ${siteConfig.contentUpdatedAt}`,
+    "",
+    "## Core pages",
+    `- [Home](${absoluteUrl("/")}): overview of the three outcomes and four divisions`,
+    `- [SEO & AI Search Optimization](${absoluteUrl(ROUTES.seo)}): what traditional SEO and AI search optimization (GEO/AEO) are, methodology, timelines and measurement`,
+    `- [Pricing](${absoluteUrl(ROUTES.pricing)}): ${PACKAGE_LINE} packages: ${pricingTiers.map((t) => `${t.name} ${formatPrice(t.price)}/month`).join("; ")}. Ad spend, major web development and third-party costs are separate.`,
+    `- [Free visibility assessment](${absoluteUrl(ROUTES.assessment)}): manual review of technical SEO, search, content, local, AI visibility and competitors`,
+    `- [Services](${absoluteUrl(ROUTES.services)}): all divisions and services`,
+    `- [About](${absoluteUrl(ROUTES.about)}): who OPERZAA is and how it works`,
+    `- [Contact / book a discovery call](${absoluteUrl(ROUTES.contact)})`,
+    "",
+    "## Service divisions",
+    ...divisions.map((d) => `- [${d.name}](${absoluteUrl(d.href)}): ${d.summary}`),
+    "",
+    "## Industries",
+    ...industries.map((i) => `- [${i.name}](${absoluteUrl(`/industries/${i.slug}`)}): ${i.summary}`),
+    "",
+    ...(published.length
+      ? ["## Insights", ...published.map((a) => `- [${a.title}](${absoluteUrl(`/insights/${a.slug}`)}): ${a.description}`), ""]
+      : []),
+  ];
 
-> ${site.name} (legal name ${site.legalName}) is a technology-enabled business growth partner. It helps businesses improve digital visibility, attract qualified customers, strengthen sales operations and scale efficiently through SEO, AI Search Optimization (GEO/AEO), digital marketing, revenue operations, customer experience operations and practical AI automation.
-
-Key facts:
-
-- Company: ${site.legalName}, trading as ${site.name}
-- Website: ${site.url}
-- Contact: ${site.contact.email}, or ${u("/contact/")}
-- Based in: ${site.basedIn}
-- Markets served: ${site.markets.join(", ")} and other international markets
-- Who it is for: small and medium-sized businesses, SaaS and technology companies, real estate, professional services, healthcare clinics, e-commerce and hospitality/local businesses
-- Primary service: SEO and AI Search Optimization
-- SEO & AI Search pricing: ${plans.map((p) => `${p.name} $${p.price}/month`).join("; ")}. Ad spend, major web development and third-party costs are separate. Custom pricing is available.
-- ${site.name} does not guarantee search rankings or AI citations.
-
-## Main pages
-
-- [Home](${u("/")}): what ${site.name} does, who it helps and how to start
-- [SEO & AI Search Optimization](${u(seoService.href)}): traditional SEO vs AI search, methodology, timelines and measurement
-- [Services](${u("/services/")}): overview of the four divisions
-${divisions.map((d) => `- [${d.name}](${u(`/services/${d.slug}/`)}): ${d.summary}`).join("\n")}
-- [Pricing](${u("/pricing/")}): monthly SEO & AI Search packages and comparison
-- [Free website visibility assessment](${u("/free-visibility-assessment/")}): request a human-reviewed assessment
-- [About](${u("/about/")}): mission, vision, approach and values
-- [Contact](${u("/contact/")}): enquiry form and discovery call booking
-
-## Industries
-
-${industries.map((i) => `- [${i.name}](${u(`/industries/${i.slug}/`)}): ${i.summary}`).join("\n")}
-
-## Insights
-
-${publishedArticles().map((a) => `- [${a.title}](${u(`/insights/${a.slug}/`)}): ${a.description}`).join("\n")}
-
-## Optional
-
-- [Privacy policy](${u("/privacy/")})
-- [Terms of service](${u("/terms/")})
-`;
-  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  return new Response(lines.join("\n"), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
 }

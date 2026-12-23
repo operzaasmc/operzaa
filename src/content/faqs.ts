@@ -1,34 +1,66 @@
-export const homeFaqs = [
+import type { FAQItem } from "./types";
+
+export const homeFaqs: FAQItem[] = [
   {
-    q: "What does OPERZAA actually do?",
-    a: "We work toward three connected outcomes: visibility (being found in Google, Maps and AI assistants such as ChatGPT and Perplexity), growth (turning that attention into qualified pipeline and revenue) and operations (serving customers well and automating manual work). Four specialist divisions deliver them: Growth & Marketing, Sales & Revenue Operations, Customer Experience & Operations, and AI & Automation.",
+    question: "What does OPERZAA actually do?",
+    answer:
+      "OPERZAA is a technology-enabled growth partner. We help businesses improve three things: visibility (being discovered across search engines, AI-powered answers and digital channels), growth (attracting qualified prospects and turning them into customers) and operations (better customer experiences and more efficient work through people, technology and AI). We deliver this through four divisions: Growth & Marketing, Sales & Revenue Operations, Customer Experience & Operations, and AI & Automation.",
   },
   {
-    q: "Is OPERZAA a digital marketing agency?",
-    a: "Marketing is part of what we do, but we work as a growth partner across the whole customer journey: getting found, converting interest into revenue, serving customers well and automating the work in between. That means we can fix the problems that sit between marketing, sales and operations, not just run campaigns.",
+    question: "How is OPERZAA different from a marketing agency?",
+    answer:
+      "A marketing agency usually stops once it has generated attention. We also help with what happens next: following up leads, managing pipeline, supporting customers and automating repetitive work. That means we judge our work on enquiries, revenue and efficiency rather than on channel activity alone.",
   },
   {
-    q: "What is AI Search Optimization?",
-    a: "AI Search Optimization, also called GEO (Generative Engine Optimization) or AEO (Answer Engine Optimization), is the work of making your business easier for AI assistants to find, understand and reference when people ask questions. It builds on strong technical SEO and content rather than replacing them.",
+    question: "Do we need to use all four divisions?",
+    answer:
+      "No. Most clients start with the outcome that matters most right now, such as becoming more visible or following up leads faster, and add other capabilities when there is a clear business case.",
   },
   {
-    q: "Which countries do you work with?",
-    a: "We are based in Pakistan and work with businesses in the United Kingdom, United States, Canada, Australia and other international markets, with communication aligned to your business hours.",
+    question: "Do you guarantee results?",
+    answer:
+      "We don't guarantee search rankings, mentions in AI-generated answers or specific revenue figures, and you should be cautious of anyone who does. Search engines and AI platforms control their own results, and growth depends on many factors. We agree clear objectives, focus on what we can influence and report transparently on progress.",
   },
   {
-    q: "How long does SEO take to show results?",
-    a: "Technical fixes can have an effect within weeks, but meaningful growth in rankings and enquiries usually builds over three to six months, and longer in competitive markets. We set realistic expectations at the start and report progress every month.",
+    question: "Who do you work with?",
+    answer:
+      "We work with small and medium-sized businesses, SaaS and technology companies, startups, real estate companies, professional services firms, and established companies that want to grow digitally, primarily in the United Kingdom, United States, Canada and Australia.",
   },
   {
-    q: "Do you guarantee rankings or AI recommendations?",
-    a: "No. Google and AI platforms decide what they show, and no honest provider can guarantee positions or citations. We commit to proven methods, clear priorities and transparent reporting on what is changing.",
+    question: "Where is OPERZAA based?",
+    answer:
+      "OPERZAA is based in Pakistan and works with clients internationally. We plan communication, meetings and reporting around our clients' time zones.",
   },
   {
-    q: "How much do your services cost?",
-    a: "SEO and AI Search Optimization packages start at $499 per month, with Momentum at $999 and Authority at $1,999. Sales, customer experience and automation services are scoped individually. Advertising spend and major website development are separate.",
+    question: "How is pricing structured?",
+    answer:
+      "Engagements are scoped around your objectives. Our search and AI visibility service has published monthly pricing, starting at $499 per month. Sales, customer experience and automation work is scoped individually after a discovery call. Advertising spend and major website development are always separate.",
   },
   {
-    q: "How do we get started?",
-    a: "Book a discovery call or request a free website visibility assessment. We will review your situation, explain what we would prioritise and why, and send a proposal if there is a good fit.",
+    question: "How do we get started?",
+    answer:
+      "Book a discovery call or request a free visibility assessment. We'll learn about your business and goals, review where you stand today, and recommend a practical starting point. There is no obligation to proceed.",
+  },
+];
+
+export const assessmentFaqs: FAQItem[] = [
+  {
+    question: "Is the assessment really free?",
+    answer: "Yes. There is no cost and no obligation to buy anything afterwards.",
+  },
+  {
+    question: "Is this an instant automated report?",
+    answer:
+      "No. Your request is reviewed by our team rather than generated instantly by software. That lets us focus on the opportunities that matter for your business instead of producing a generic checklist.",
+  },
+  {
+    question: "What do you need from me?",
+    answer:
+      "Just the details in the form. We review publicly available information about your website and search presence. We won't ask for logins or access to your systems for the assessment.",
+  },
+  {
+    question: "What happens after I submit the form?",
+    answer:
+      "We confirm we've received your request, review your website and search presence, and contact you by email to share findings and suggest next steps. If useful, we can walk you through them on a call.",
   },
 ];

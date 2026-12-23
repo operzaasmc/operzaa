@@ -1,245 +1,467 @@
-import type { LucideIcon } from "lucide-react";
-import { Cpu, Building, Briefcase, Stethoscope, ShoppingBag, UtensilsCrossed } from "lucide-react";
+import { Building2, Briefcase, Code2, ShoppingBag, Stethoscope, Store } from "lucide-react";
+import type { Industry } from "./types";
 
-export type Industry = {
-  slug: string;
-  name: string;
-  icon: LucideIcon;
-  summary: string;
-  headline: string;
-  intro: string;
-  metaTitle: string;
-  metaDescription: string;
-  challenges: { title: string; body: string }[];
-  howWeHelp: { title: string; body: string }[];
-  /** Division slugs or the SEO service slug, with a reason. */
-  services: { label: string; href: string; why: string }[];
-  benefits: string[];
-  ctaHeadline: string;
-};
-
+/**
+ * Industry pages describe how OPERZAA can help each sector.
+ * They intentionally make no claims about existing clients or past results.
+ */
 export const industries: Industry[] = [
   {
     slug: "saas-technology",
     name: "SaaS & Technology",
-    icon: Cpu,
-    summary: "Organic demand, AI search presence, pipeline and customer operations for software and technology companies.",
-    headline: "Growth support for SaaS and technology companies.",
-    intro:
-      "Software buyers research extensively before they ever speak to sales, increasingly by asking AI assistants to compare tools. We help SaaS and technology companies show up in that research, convert trial and demo interest, and support customers as they scale.",
-    metaTitle: "SaaS & Technology Growth Services: SEO, AI Search, RevOps",
-    metaDescription:
-      "SEO, AI Search Optimization, pipeline support and customer operations for SaaS and technology companies selling into the UK, US, Canada and Australia.",
+    shortName: "SaaS & Tech",
+    icon: Code2,
+    summary: "Build category visibility, generate pipeline and support customers as you scale.",
+    meta: {
+      title: "SEO, AI Search & Growth for SaaS Companies",
+      description:
+        "How OPERZAA helps SaaS and technology companies improve search and AI visibility, generate qualified pipeline, support customers and automate operations.",
+    },
+    hero: {
+      title: "Growth support for SaaS and technology companies",
+      lead: "Software buyers research extensively before they ever speak to sales, increasingly with AI assistants. We help technology companies show up in that research, convert it into pipeline and support customers as they grow.",
+    },
     challenges: [
-      { title: "Crowded categories", body: "Dozens of tools compete for the same comparison and 'best software for' searches, and AI assistants often summarise the category in a single answer." },
-      { title: "Long, research-heavy buying cycles", body: "Buyers read reviews, comparison pages and documentation long before they request a demo." },
-      { title: "Scaling support and onboarding", body: "Growth can overwhelm support queues and slow down onboarding, which affects activation and retention." },
-      { title: "Pipeline visibility", body: "Product-led and sales-led motions create messy CRM data and unclear attribution." },
+      {
+        title: "Crowded categories",
+        description: "Many products compete for the same comparison and \"best tool for…\" searches, and AI assistants often summarize the category in a single answer.",
+      },
+      {
+        title: "Long, research-heavy buying cycles",
+        description: "Buyers consult reviews, comparisons and peers before booking a demo, so visibility across many touchpoints matters.",
+      },
+      {
+        title: "Inconsistent pipeline",
+        description: "Founder-led sales and sporadic outbound make it hard to predict how many qualified demos next quarter will bring.",
+      },
+      {
+        title: "Support load grows with every customer",
+        description: "Onboarding and support demands rise quickly, putting pressure on product and engineering time.",
+      },
     ],
     howWeHelp: [
-      { title: "Category and comparison visibility", body: "Content and technical SEO targeting problem, solution, comparison and alternative searches, structured so AI assistants can understand your positioning." },
-      { title: "Demand capture", body: "Landing pages and conversion paths that turn research traffic into trials, demos and qualified conversations." },
-      { title: "Revenue operations", body: "CRM hygiene, lead routing and SDR support so inbound and outbound interest is followed up properly." },
-      { title: "Customer operations", body: "Support, onboarding and success coverage, with automation where it improves response time." },
+      {
+        title: "Search & AI visibility for your category",
+        description: "Technical SEO, comparison and use-case content, and entity optimization that helps search engines and AI assistants understand where your product fits.",
+      },
+      {
+        title: "Pipeline generation",
+        description: "SDR support, targeted outbound and lead follow-up aligned to your ideal customer profile.",
+      },
+      {
+        title: "Onboarding & support capacity",
+        description: "Trained support and onboarding help that follows your documentation and escalation paths.",
+      },
+      {
+        title: "Automation across the funnel",
+        description: "Lead scoring, CRM automation and support triage that reduce manual work as you scale.",
+      },
     ],
     services: [
-      { label: "SEO & AI Search Optimization", href: "/services/seo-ai-search-optimization/", why: "Build organic demand and presence in AI-generated comparisons." },
-      { label: "Sales & Revenue Operations", href: "/services/sales-revenue-operations/", why: "Turn trials, demos and outbound into a predictable pipeline." },
-      { label: "Customer Experience & Operations", href: "/services/customer-experience-operations/", why: "Scale support and onboarding without slowing down." },
-      { label: "AI & Automation", href: "/services/ai-automation/", why: "Automate lead scoring, triage and reporting." },
+      { label: "SEO & AI Search Optimization", href: "/services/seo-ai-search-optimization" },
+      { label: "Sales & Revenue Operations", href: "/services/sales-revenue-operations" },
+      { label: "Customer Experience & Operations", href: "/services/customer-experience-operations" },
+      { label: "AI & Automation", href: "/services/ai-automation" },
     ],
     benefits: [
-      "A clearer presence in category and comparison searches",
-      "More consistent follow-up on trial and demo requests",
-      "Support capacity that keeps pace with customer growth",
-      "Reporting that connects marketing activity to pipeline",
+      "Visibility in the comparison and category searches buyers use",
+      "A more predictable flow of qualified demos",
+      "Support that scales without pulling engineers off the roadmap",
+      "Cleaner CRM data for forecasting and fundraising conversations",
     ],
-    ctaHeadline: "Want to see where your product stands in search and AI answers?",
+    faqs: [
+      {
+        question: "Can you help with comparison and alternatives content?",
+        answer:
+          "Yes. Comparison, alternatives and use-case pages are often valuable for SaaS search visibility. We plan them carefully so they stay accurate, fair and genuinely useful to buyers.",
+      },
+      {
+        question: "Do you only work with SaaS companies?",
+        answer:
+          "No. SaaS and technology is one of several sectors we serve. We also work with real estate, professional services, healthcare, e-commerce and local businesses.",
+      },
+    ],
   },
   {
     slug: "real-estate-property",
     name: "Real Estate & Property",
-    icon: Building,
-    summary: "Local and portal-independent visibility, lead response and CRM discipline for agencies, developers and property firms.",
-    headline: "Win more property enquiries directly, not only through portals.",
-    intro:
-      "Property businesses often depend heavily on portals and referrals. We help estate agencies, letting agents, developers and property managers build their own search visibility and respond to every enquiry quickly.",
-    metaTitle: "Real Estate & Property Marketing: Local SEO and Lead Response",
-    metaDescription:
-      "Local SEO, AI search visibility, lead response and CRM support for estate agents, letting agents, property developers and property management companies.",
+    shortName: "Real Estate",
+    icon: Building2,
+    summary: "Win local searches, respond to enquiries faster and keep your pipeline organized.",
+    meta: {
+      title: "Real Estate SEO, Local Search & Lead Management",
+      description:
+        "How OPERZAA helps estate agencies, developers and property managers improve local visibility, capture more enquiries and automate follow-up.",
+    },
+    hero: {
+      title: "Growth support for real estate and property businesses",
+      lead: "Property decisions start with a search, often a local one. We help agencies, developers and property managers become more visible in their areas, respond to enquiries quickly and manage leads with less admin.",
+    },
     challenges: [
-      { title: "Portal dependence", body: "Paying for portal listings while your own website brings in few direct enquiries." },
-      { title: "Hyper-local competition", body: "Buyers, sellers and landlords search by area, and the same few competitors take the top local positions." },
-      { title: "Slow lead response", body: "Enquiries arriving out of hours or during viewings wait too long for a reply." },
-      { title: "Fragmented records", body: "Applicants, vendors and landlords spread across inboxes, spreadsheets and property software." },
+      {
+        title: "Fierce local competition",
+        description: "Agencies compete with portals and national brands for the same area-based searches and map results.",
+      },
+      {
+        title: "Dependence on property portals",
+        description: "Relying heavily on third-party portals for enquiries can be costly and offers limited control over the relationship.",
+      },
+      {
+        title: "Slow follow-up",
+        description: "Enquiries arrive at all hours, and slow responses mean motivated buyers, sellers and tenants contact a competitor.",
+      },
+      {
+        title: "Scattered lead data",
+        description: "Leads spread across inboxes, portals and spreadsheets make it hard to nurture long-term prospects.",
+      },
     ],
     howWeHelp: [
-      { title: "Local SEO", body: "Google Business Profile optimisation, area and service landing pages, and a reviews strategy for every office or region you serve." },
-      { title: "Content for local intent", body: "Area guides and valuation, letting and buying content that answers what people in your market are asking." },
-      { title: "Lead response", body: "Appointment setting and automated first responses so every enquiry gets a timely, relevant reply." },
-      { title: "CRM and follow-up", body: "Structured pipelines for vendors, landlords and applicants, with reminders that keep deals moving." },
+      {
+        title: "Local SEO & area visibility",
+        description: "Google Business Profile optimization, location and area guide pages, and local citations for the areas you cover.",
+      },
+      {
+        title: "AI search readiness",
+        description: "Clear, structured information about your services and areas so AI assistants can describe your business accurately.",
+      },
+      {
+        title: "Enquiry handling & appointment setting",
+        description: "Prompt follow-up and booking of valuations or viewings into your team's calendars.",
+      },
+      {
+        title: "CRM & follow-up automation",
+        description: "Automated lead capture, routing and nurture sequences that keep prospects warm over longer timeframes.",
+      },
     ],
     services: [
-      { label: "SEO & AI Search Optimization", href: "/services/seo-ai-search-optimization/", why: "Strengthen local and area-level visibility." },
-      { label: "Sales & Revenue Operations", href: "/services/sales-revenue-operations/", why: "Book valuations and viewings faster." },
-      { label: "AI & Automation", href: "/services/ai-automation/", why: "Instant lead response and CRM updates." },
+      { label: "Local SEO & AI Search Optimization", href: "/services/seo-ai-search-optimization" },
+      { label: "Growth & Marketing", href: "/services/growth-marketing" },
+      { label: "Sales & Revenue Operations", href: "/services/sales-revenue-operations" },
+      { label: "AI & Automation", href: "/services/ai-automation" },
     ],
     benefits: [
-      "More direct enquiries through your own website",
-      "Stronger presence in local and map results",
-      "Faster, more consistent response to every lead",
-      "Cleaner applicant, vendor and landlord records",
+      "Stronger presence in local and map searches for your areas",
+      "Less reliance on paid portals over time",
+      "Faster responses to buyer, seller and tenant enquiries",
+      "An organized pipeline of long-term prospects",
     ],
-    ctaHeadline: "Want to know how visible your property business is locally?",
+    faqs: [
+      {
+        question: "Can you help with multiple office locations?",
+        answer:
+          "Yes. Local SEO for multi-location businesses involves location-specific pages, profiles and citations. We'll plan the structure during your audit.",
+      },
+      {
+        question: "Do you work with property management companies as well as agencies?",
+        answer:
+          "Yes. We support estate agencies, lettings and property management companies, developers and related property services businesses.",
+      },
+    ],
   },
   {
     slug: "professional-services",
     name: "Professional Services",
+    shortName: "Professional Services",
     icon: Briefcase,
-    summary: "Authority, search visibility and client-intake support for consultancies, accountants, law firms and agencies.",
-    headline: "Turn expertise into visibility and qualified client enquiries.",
-    intro:
-      "Clients choose professional firms on trust. We help consultancies, accountancy practices, law firms, recruiters and B2B agencies demonstrate their expertise in search and AI answers, and manage enquiries professionally from first contact.",
-    metaTitle: "Professional Services Marketing: SEO, Authority and Lead Generation",
-    metaDescription:
-      "SEO, AI Search Optimization, authority building and client-intake support for consultancies, accountants, law firms, recruiters and agencies.",
+    summary: "Turn expertise into visibility and trust, and free up fee-earner time.",
+    meta: {
+      title: "SEO & Lead Generation for Professional Services",
+      description:
+        "How OPERZAA helps accounting, legal, consulting and advisory firms build search and AI visibility, generate qualified leads and streamline operations.",
+    },
+    hero: {
+      title: "Growth support for professional services firms",
+      lead: "Clients choose advisers they trust, and trust is increasingly formed online before the first conversation. We help accountants, consultants, legal and advisory firms demonstrate expertise in search and AI answers, and turn that visibility into qualified enquiries.",
+    },
     challenges: [
-      { title: "Expertise that is invisible online", body: "Deep knowledge inside the firm that is not reflected on the website or in search." },
-      { title: "Referral dependence", body: "Most new work comes from referrals, which makes growth difficult to plan." },
-      { title: "Trust signals", body: "Prospects and AI assistants look for clear evidence of expertise, credentials and authority." },
-      { title: "Partner time", body: "Fee earners spend valuable time on business development and administration." },
+      {
+        title: "Expertise that isn't visible online",
+        description: "Deep knowledge often stays in partners' heads rather than appearing in content that search engines and AI tools can find.",
+      },
+      {
+        title: "Referral dependence",
+        description: "Many firms rely on referrals, which are valuable but hard to scale or predict.",
+      },
+      {
+        title: "Fee-earner time spent on admin",
+        description: "Qualified professionals lose billable hours to intake, scheduling, data entry and follow-up.",
+      },
+      {
+        title: "Trust and compliance sensitivities",
+        description: "Marketing must be accurate, professional and consistent with regulatory expectations in your sector.",
+      },
     ],
     howWeHelp: [
-      { title: "Expertise-led content", body: "Service and insight content built around the questions clients ask, written to demonstrate genuine experience." },
-      { title: "Authority building", body: "Digital PR, credible directory listings and thought-leadership placements that strengthen trust signals." },
-      { title: "Client intake", body: "Lead qualification and appointment setting so partners speak to the right prospects." },
-      { title: "Operational support", body: "Back-office and administrative support that frees up fee-earning time." },
+      {
+        title: "Expertise-led content",
+        description: "Content strategy that turns your team's knowledge into useful guides and answers, reviewed by your experts before publishing.",
+      },
+      {
+        title: "Search & AI visibility",
+        description: "Technical SEO, local SEO and entity optimization so your firm is clearly associated with your specialties.",
+      },
+      {
+        title: "Client intake support",
+        description: "Enquiry qualification, appointment setting and CRM management that keep new matters moving.",
+      },
+      {
+        title: "Workflow automation",
+        description: "Automated intake forms, reminders and reporting that give fee-earners time back.",
+      },
     ],
     services: [
-      { label: "SEO & AI Search Optimization", href: "/services/seo-ai-search-optimization/", why: "Be recognised as an authority by search engines and AI assistants." },
-      { label: "Growth & Marketing", href: "/services/growth-marketing/", why: "LinkedIn and authority-building activity." },
-      { label: "Sales & Revenue Operations", href: "/services/sales-revenue-operations/", why: "Qualify and book client consultations." },
-      { label: "Customer Experience & Operations", href: "/services/customer-experience-operations/", why: "Administrative and back-office support." },
+      { label: "SEO & AI Search Optimization", href: "/services/seo-ai-search-optimization" },
+      { label: "Growth & Marketing", href: "/services/growth-marketing" },
+      { label: "Sales & Revenue Operations", href: "/services/sales-revenue-operations" },
+      { label: "AI & Automation", href: "/services/ai-automation" },
     ],
     benefits: [
-      "A more predictable flow of new enquiries beyond referrals",
-      "Stronger expertise and authority signals online",
-      "Better-qualified first conversations",
-      "More time for client work",
+      "Your expertise visible to prospective clients researching online",
+      "A source of new enquiries beyond referrals",
+      "More fee-earner time for client work",
+      "Marketing that stays accurate and professional",
     ],
-    ctaHeadline: "Want to see how your firm's expertise shows up in search?",
+    faqs: [
+      {
+        question: "Who writes content about technical or regulated topics?",
+        answer:
+          "We research, structure and draft content, and your subject-matter experts review it for accuracy before anything is published. Your name stays on advice; we never present our team as your licensed professionals.",
+      },
+      {
+        question: "Can you help a firm that serves both local and international clients?",
+        answer:
+          "Yes. We can plan a search strategy that covers local visibility for your offices alongside content for broader national or international audiences.",
+      },
+    ],
   },
   {
     slug: "healthcare-clinics",
     name: "Healthcare & Clinics",
+    shortName: "Healthcare",
     icon: Stethoscope,
-    summary: "Local visibility, accurate content and patient-enquiry handling for private clinics and healthcare providers.",
-    headline: "Help patients find, understand and book your clinic.",
-    intro:
-      "Patients search locally and compare carefully. We help private clinics, dental and aesthetic practices, physiotherapists and specialist providers improve local visibility, publish accurate and helpful content, and respond to patient enquiries promptly.",
-    metaTitle: "Healthcare & Clinic Marketing: Local SEO and Patient Enquiries",
-    metaDescription:
-      "Local SEO, AI search visibility, content and patient-enquiry support for private clinics, dental and aesthetic practices and specialist healthcare providers.",
+    summary: "Help patients find you, book easily and receive responsive communication.",
+    meta: {
+      title: "Local SEO & Patient Enquiry Support for Clinics",
+      description:
+        "How OPERZAA helps private clinics and healthcare practices improve local search visibility, handle patient enquiries and automate administrative work.",
+    },
+    hero: {
+      title: "Growth support for healthcare practices and clinics",
+      lead: "Patients search for treatments and practitioners close to them, and they expect clear information and an easy way to book. We help private clinics and practices become more visible locally and handle enquiries and admin more efficiently.",
+    },
     challenges: [
-      { title: "Local competition", body: "Several nearby clinics compete for the same treatment and location searches." },
-      { title: "Accuracy and compliance", body: "Health content needs to be accurate, responsibly worded and consistent with the advertising rules that apply to your profession." },
-      { title: "Missed enquiries", body: "Calls and messages arriving while staff are with patients often go unanswered." },
-      { title: "Reputation", body: "Reviews and online reputation heavily influence which clinic patients choose." },
+      {
+        title: "Local visibility for specific treatments",
+        description: "Patients search by treatment and location, so clinics need strong local presence for each service they offer.",
+      },
+      {
+        title: "Trust-sensitive content",
+        description: "Health information must be accurate, responsible and consistent with advertising rules in your jurisdiction.",
+      },
+      {
+        title: "Missed calls and enquiries",
+        description: "Busy front desks miss calls and messages, and each missed enquiry can be a lost appointment.",
+      },
+      {
+        title: "Administrative workload",
+        description: "Reminders, follow-ups and data entry take staff time away from patient care.",
+      },
     ],
     howWeHelp: [
-      { title: "Local SEO", body: "Optimised Google Business Profiles, treatment and location pages, and structured data for your services and practitioners." },
-      { title: "Responsible content", body: "Clear treatment information written for patients, with clinical claims reviewed by your practitioners before publication." },
-      { title: "Enquiry handling", body: "Email and live chat support and automated booking reminders that reduce missed opportunities." },
-      { title: "Reviews strategy", body: "A compliant process for requesting and responding to patient reviews." },
+      {
+        title: "Local SEO for clinics",
+        description: "Google Business Profile optimization, treatment and location pages, and accurate local listings.",
+      },
+      {
+        title: "Responsible content",
+        description: "Clear, patient-friendly service information, written for clarity and reviewed by your clinicians before publishing.",
+      },
+      {
+        title: "Enquiry & booking support",
+        description: "Email and chat handling for general enquiries, routed to your team for anything clinical.",
+      },
+      {
+        title: "Admin automation",
+        description: "Automated reminders, intake forms and follow-ups that reduce no-shows and manual work.",
+      },
     ],
     services: [
-      { label: "SEO & AI Search Optimization", href: "/services/seo-ai-search-optimization/", why: "Rank for treatments and locations your patients search." },
-      { label: "Customer Experience & Operations", href: "/services/customer-experience-operations/", why: "Answer patient enquiries promptly." },
-      { label: "AI & Automation", href: "/services/ai-automation/", why: "Automate reminders and enquiry routing." },
+      { label: "Local SEO & AI Search Optimization", href: "/services/seo-ai-search-optimization" },
+      { label: "Customer Experience & Operations", href: "/services/customer-experience-operations" },
+      { label: "AI & Automation", href: "/services/ai-automation" },
+      { label: "Growth & Marketing", href: "/services/growth-marketing" },
     ],
     benefits: [
-      "Stronger visibility for key treatments and locations",
-      "Clear, trustworthy information for prospective patients",
-      "Fewer missed enquiries and no-shows",
-      "A more consistent online reputation",
+      "Easier discovery by patients searching locally",
+      "Clear, accurate service information",
+      "Fewer missed enquiries",
+      "Less admin for clinical and front-desk staff",
     ],
-    ctaHeadline: "Want to see how patients find your clinic online?",
+    faqs: [
+      {
+        question: "Do your team give medical advice to patients?",
+        answer:
+          "No. Our team handles non-clinical enquiries only, such as opening hours, booking and general information. Anything clinical is routed to your qualified staff.",
+      },
+      {
+        question: "How do you handle patient data?",
+        answer:
+          "Data protection requirements are agreed before any work begins. Where patient data is involved, we work inside your approved systems and follow the access and handling rules you set, in line with the regulations that apply to you.",
+      },
+    ],
   },
   {
     slug: "ecommerce",
     name: "E-commerce",
+    shortName: "E-commerce",
     icon: ShoppingBag,
-    summary: "Product and category SEO, AI shopping visibility, paid media and customer support for online retailers.",
-    headline: "More profitable traffic and smoother operations for online stores.",
-    intro:
-      "Online retailers compete on visibility, trust and service. We help e-commerce brands improve product and category rankings, appear in AI-assisted shopping research, run efficient paid campaigns and handle customer queries at peak times.",
-    metaTitle: "E-commerce SEO, AI Search and Customer Support",
-    metaDescription:
-      "Technical and product SEO, AI search visibility, Google and Meta Ads, CRO and customer support for e-commerce brands on Shopify, WooCommerce and more.",
+    summary: "Grow organic product visibility, convert more visitors and scale customer support.",
+    meta: {
+      title: "E-commerce SEO, AI Shopping Visibility & CRO",
+      description:
+        "How OPERZAA helps online retailers improve product visibility in search and AI shopping answers, increase conversion and scale customer support.",
+    },
+    hero: {
+      title: "Growth support for e-commerce brands",
+      lead: "Online shoppers compare products across search engines, marketplaces and, increasingly, AI assistants. We help e-commerce businesses improve product visibility, convert more of their traffic and keep customer service responsive as order volumes grow.",
+    },
     challenges: [
-      { title: "Technical complexity", body: "Large catalogues create duplicate content, crawl waste and indexation problems." },
-      { title: "Rising ad costs", body: "Dependence on paid channels squeezes margins as acquisition costs increase." },
-      { title: "Conversion leaks", body: "Traffic arrives but product pages and checkout lose too many buyers." },
-      { title: "Peak-season support", body: "Order and delivery queries spike during promotions and holidays." },
+      {
+        title: "Rising advertising costs",
+        description: "Many online retailers depend on paid channels where costs rise as competition grows.",
+      },
+      {
+        title: "Technical complexity at scale",
+        description: "Large catalogs create crawl, duplication and site-speed issues that limit organic visibility.",
+      },
+      {
+        title: "Traffic that doesn't convert",
+        description: "Product and checkout pages lose shoppers through unclear information, friction or slow load times.",
+      },
+      {
+        title: "Customer service peaks",
+        description: "Order queries, returns and delivery questions spike during promotions and seasonal peaks.",
+      },
     ],
     howWeHelp: [
-      { title: "Technical and product SEO", body: "Category architecture, product schema, faceted navigation handling and site-speed improvements." },
-      { title: "AI shopping visibility", body: "Clear product information, reviews and structured data that help AI assistants understand what you sell." },
-      { title: "Paid media and CRO", body: "Google Shopping, Performance Max and Meta campaigns, plus testing on product and checkout pages." },
-      { title: "Customer support", body: "Email and chat support for order, delivery and returns queries, scaled for peaks." },
+      {
+        title: "Technical & category SEO",
+        description: "Crawl optimization, structured product data and category content that helps search engines and AI shopping features understand your range.",
+      },
+      {
+        title: "Conversion rate optimization",
+        description: "Analysis and testing of product pages, navigation and checkout to reduce friction.",
+      },
+      {
+        title: "Paid media management",
+        description: "Google Shopping, Performance Max and Meta campaigns measured against margin, not just revenue.",
+      },
+      {
+        title: "Customer support & automation",
+        description: "Email and chat support plus automated order-status and returns workflows.",
+      },
     ],
     services: [
-      { label: "SEO & AI Search Optimization", href: "/services/seo-ai-search-optimization/", why: "Grow organic product and category traffic." },
-      { label: "Growth & Marketing", href: "/services/growth-marketing/", why: "Paid media and conversion rate optimisation." },
-      { label: "Customer Experience & Operations", href: "/services/customer-experience-operations/", why: "Support coverage for peaks." },
-      { label: "AI & Automation", href: "/services/ai-automation/", why: "Automate order-status answers and reporting." },
+      { label: "SEO & AI Search Optimization", href: "/services/seo-ai-search-optimization" },
+      { label: "Growth & Marketing", href: "/services/growth-marketing" },
+      { label: "Customer Experience & Operations", href: "/services/customer-experience-operations" },
+      { label: "AI & Automation", href: "/services/ai-automation" },
     ],
     benefits: [
-      "Less reliance on paid acquisition",
-      "Cleaner technical foundations for large catalogues",
+      "A stronger organic channel alongside paid media",
+      "Better visibility for product and category searches",
       "Higher conversion from existing traffic",
-      "Responsive customer service during busy periods",
+      "Responsive customer service through peak periods",
     ],
-    ctaHeadline: "Want to find the technical and visibility gaps in your store?",
+    faqs: [
+      {
+        question: "Which e-commerce platforms do you work with?",
+        answer:
+          "We work with widely used platforms such as Shopify, WooCommerce and others. Some technical changes depend on your platform and theme, which we assess during the audit.",
+      },
+      {
+        question: "Can you help with product feeds and structured data?",
+        answer:
+          "Yes. Accurate product structured data and feeds help search engines and shopping features understand your catalog. We review and improve them as part of technical SEO.",
+      },
+    ],
   },
   {
     slug: "hospitality-local-businesses",
     name: "Hospitality & Local Businesses",
-    icon: UtensilsCrossed,
-    summary: "Maps visibility, reviews, local content and booking support for hotels, restaurants and service businesses.",
-    headline: "Be the obvious choice when people search nearby.",
-    intro:
-      "For hotels, restaurants, venues, transport operators and local service businesses, most customers decide from a map listing, a few reviews and a quick look at the website. We make sure those moments work in your favour.",
-    metaTitle: "Local SEO for Hospitality and Local Businesses",
-    metaDescription:
-      "Google Business Profile, local SEO, reviews, AI search visibility and booking support for hotels, restaurants, venues and local service businesses.",
+    shortName: "Hospitality & Local",
+    icon: Store,
+    summary: "Be the business people find and choose when they search nearby.",
+    meta: {
+      title: "Local SEO & Reputation for Hospitality Businesses",
+      description:
+        "How OPERZAA helps restaurants, hotels and local services improve map and local visibility, appear accurately in AI answers and handle enquiries.",
+    },
+    hero: {
+      title: "Growth support for hospitality and local businesses",
+      lead: "When people search for somewhere to eat, stay or get a service nearby, they decide quickly. We help hospitality and local service businesses show up accurately in maps, local search and AI recommendations, and make it easy for customers to book or get in touch.",
+    },
     challenges: [
-      { title: "Map pack competition", body: "Only a few businesses appear in the local map results for each search." },
-      { title: "Reviews and reputation", body: "Ratings and recent reviews heavily influence where people book." },
-      { title: "Third-party commissions", body: "Booking platforms and aggregators take a share of every reservation." },
-      { title: "Limited time", body: "Owners and managers rarely have time to manage marketing consistently." },
+      {
+        title: "Map and \"near me\" competition",
+        description: "Customers often choose from the first few local results, so map visibility has a direct effect on footfall and bookings.",
+      },
+      {
+        title: "Inconsistent business information",
+        description: "Outdated hours, menus or contact details across directories confuse customers and search engines alike.",
+      },
+      {
+        title: "Reviews and reputation",
+        description: "Reviews influence both customer choice and local visibility, but responding consistently takes time.",
+      },
+      {
+        title: "Limited time for marketing",
+        description: "Owners and managers are busy running the business, leaving little time for online marketing.",
+      },
     ],
     howWeHelp: [
-      { title: "Google Business Profile", body: "Complete, accurate and actively managed listings with photos, posts, services and Q&A." },
-      { title: "Local SEO and content", body: "Location, service and event pages that match how people search in your area." },
-      { title: "Reviews programme", body: "A simple process to request, monitor and respond to reviews." },
-      { title: "Direct booking support", body: "Clear booking paths on your site and timely responses to enquiries." },
+      {
+        title: "Local SEO & listings",
+        description: "Google Business Profile optimization and consistent listings across the directories that matter in your area.",
+      },
+      {
+        title: "AI recommendation readiness",
+        description: "Accurate, structured information so AI assistants can describe your business, location and offering correctly.",
+      },
+      {
+        title: "Review response support",
+        description: "A consistent, professional process for responding to customer reviews.",
+      },
+      {
+        title: "Enquiry handling",
+        description: "Email and chat support for booking requests and common questions.",
+      },
     ],
     services: [
-      { label: "SEO & AI Search Optimization", href: "/services/seo-ai-search-optimization/", why: "Strengthen map and local search presence." },
-      { label: "Growth & Marketing", href: "/services/growth-marketing/", why: "Social media and local ads." },
-      { label: "Customer Experience & Operations", href: "/services/customer-experience-operations/", why: "Enquiry and booking support." },
+      { label: "Local SEO & AI Search Optimization", href: "/services/seo-ai-search-optimization" },
+      { label: "Growth & Marketing", href: "/services/growth-marketing" },
+      { label: "Customer Experience & Operations", href: "/services/customer-experience-operations" },
+      { label: "AI & Automation", href: "/services/ai-automation" },
     ],
     benefits: [
-      "Stronger visibility in map and 'near me' searches",
-      "A more consistent review profile",
-      "More direct bookings through your own website",
-      "Marketing handled without taking your time",
+      "Better visibility in map and local searches",
+      "Accurate information everywhere customers look",
+      "A consistent approach to reviews",
+      "More time to focus on running the business",
     ],
-    ctaHeadline: "Want to see how your business appears in local search?",
+    faqs: [
+      {
+        question: "Is the Foundation package suitable for a single-location business?",
+        answer:
+          "Often, yes. The Foundation package covers local SEO fundamentals and is designed for smaller businesses establishing their online presence. We'll confirm the right fit after reviewing your situation.",
+      },
+      {
+        question: "Do you write fake reviews or incentivise reviews?",
+        answer:
+          "Never. Fake or incentivised reviews breach platform policies and consumer protection law in many markets. We help you build a genuine, compliant process for requesting and responding to reviews.",
+      },
+    ],
   },
 ];
 
-export function getIndustry(slug: string) {
-  return industries.find((i) => i.slug === slug);
-}
+export const getIndustry = (slug: string) => industries.find((i) => i.slug === slug);

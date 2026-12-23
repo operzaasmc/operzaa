@@ -1,13 +1,22 @@
+import type { Metadata } from "next";
+import { Aurora } from "@/components/ui/Aurora";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Info } from "lucide-react";
-import { buildMetadata, absoluteUrl, ORG_ID } from "@/lib/seo";
-import { JsonLd } from "@/components/JsonLd";
-import { Breadcrumbs, CtaBand } from "@/components/ui";
-import { ArticleCover } from "@/components/ArticleCover";
-import { ArticleCard } from "@/components/ArticleCard";
-import { articles, getArticle, getCategory, readingMinutes, formatDate, type Block } from "@/content/insights";
-import { ctas } from "@/content/site";
+import { ChevronDown, Clock, PenLine, ScanSearch } from "lucide-react";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { ArticleBlocks, ArticleCard, ArticleCover, articleMeta, DraftBanner } from "@/components/insights/ArticleParts";
+import { TableOfContents } from "@/components/insights/TableOfContents";
+import { CheckList } from "@/components/sections/Cards";
+import { ButtonLink } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { Placeholder } from "@/components/ui/Placeholder";
+import { Badge } from "@/components/ui/Typography";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { PRIMARY_CTA, ROUTES, SECONDARY_CTA } from "@/content/navigation";
+import { articles, getArticle, relatedArticles } from "@/content/insights";
+import { articleSchema, buildMetadata } from "@/lib/seo";
+
+type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
@@ -15,172 +24,200 @@ export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const a = getArticle((await params).slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const a = getArticle(slug);
   if (!a) return {};
   return buildMetadata({
     title: a.status === "draft" ? `[Draft] ${a.title}` : a.title,
     description: a.description,
-    path: `/insights/${a.slug}/`,
+    path: `/insights/${a.slug}`,
     type: "article",
+    publishedTime: a.publishedAt,
+    modifiedTime: a.updatedAt,
+    // Drafts are kept out of search results until published.
     noindex: a.status === "draft",
-    publishedTime: a.status === "published" ? a.date : undefined,
   });
 }
 
-function renderBlock(b: Block, i: number) {
-  if (typeof b === "string") return <p key={i}>{b}</p>;
-  if (b.type === "list")
-    return (
-      <ul key={i}>
-        {b.items.map((it) => (
-          <li key={it}>{it}</li>
-        ))}
-      </ul>
-    );
-  return (
-    <p key={i} className="flex gap-3 rounded-[var(--radius-card)] border border-dashed border-[#b9bfcb] bg-paper p-4 text-[15px] text-slate-ink">
-      <Info className="mt-1 size-4 shrink-0" aria-hidden /> {b.text}
-    </p>
-  );
-}
+export default async function ArticlePage({ params }: Props) {
+  const { slug } = await params;
+  const article = getArticle(slug);
+  if (!article) notFound();
 
-export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
-  const a = getArticle((await params).slug);
-  if (!a) notFound();
-  const cat = getCategory(a.category);
-  const path = `/insights/${a.slug}/`;
-  const related = articles.filter((x) => x.slug !== a.slug).sort((x, y) => Number(y.category === a.category) - Number(x.category === a.category)).slice(0, 3);
+  const path = `/insights/${article.slug}`;
+  const { minutes, category, date } = articleMeta(article);
+  const toc = article.sections.map((s) => ({ id: s.id, heading: s.heading }));
+  const related = relatedArticles(article);
 
   return (
     <>
-      {a.status === "published" && (
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            headline: a.title,
-            description: a.description,
-            datePublished: a.date,
-            mainEntityOfPage: absoluteUrl(path),
-            author: { "@id": ORG_ID },
-            publisher: { "@id": ORG_ID },
-            image: absoluteUrl("/og-image.png"),
-            articleSection: cat?.name,
-          }}
-        />
-      )}
-
       <article>
-        <header className="border-b border-line bg-paper">
-          <div className="container-x py-12 md:py-16">
+        {/* Header */}
+        <header className="relative isolate overflow-hidden bg-navy-950 pb-36 pt-10 lg:pb-44 lg:pt-14">
+          <Aurora />
+          <Container size="narrow">
             <Breadcrumbs
               items={[
-                { name: "Insights", path: "/insights/" },
-                { name: cat?.name ?? "Article", path: `/insights/category/${a.category}/` },
-                { name: a.title, path },
+                { name: "Insights", path: ROUTES.insights },
+                ...(category ? [{ name: category.name, path: `/insights/category/${category.slug}` }] : []),
+                { name: article.title, path },
               ]}
+              className="mb-10"
             />
-            {a.status === "draft" && (
-              <p className="mt-8 inline-flex items-center gap-2 rounded-sm bg-signal px-2.5 py-1 font-mono text-[11px] font-medium tracking-[0.12em] text-ink uppercase">
-                Draft · placeholder structure, not published
-              </p>
-            )}
-            <div className="mt-8 max-w-4xl">
-              <Link href={`/insights/category/${a.category}/`} className="font-mono text-[12px] tracking-[0.12em] text-signal-ink uppercase hover:underline">
-                {cat?.name}
-              </Link>
-              <h1 className="t-1 mt-4">{a.title}</h1>
-              <p className="lede mt-5">{a.description}</p>
-              <dl className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[14px]">
-                <div>
-                  <dt className="text-mist">Author</dt>
-                  <dd className="font-semibold">{a.author}</dd>
-                </div>
-                <div>
-                  <dt className="text-mist">{a.status === "draft" ? "Planned" : "Published"}</dt>
-                  <dd className="font-semibold">
-                    <time dateTime={a.date}>{formatDate(a)}</time>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-mist">Reading time</dt>
-                  <dd className="font-semibold">{readingMinutes(a)} min</dd>
-                </div>
-              </dl>
+            <div className="flex flex-wrap items-center gap-2">
+              {article.status === "draft" && <Badge tone="draft">Draft · Not yet published</Badge>}
+              {category && (
+                <Link href={`/insights/category/${category.slug}`}>
+                  <Badge tone="dark">{category.name}</Badge>
+                </Link>
+              )}
             </div>
-          </div>
+            <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">{article.title}</h1>
+            <p className="mt-6 text-lg leading-relaxed text-slate-300 sm:text-xl">{article.description}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-400">
+              <span className="flex items-center gap-2">
+                <PenLine className="size-4" aria-hidden="true" /> {article.author.name}
+              </span>
+              <span>{date ? <time dateTime={article.publishedAt}>{date}</time> : "Publication date to be set"}</span>
+              <span className="flex items-center gap-2">
+                <Clock className="size-4" aria-hidden="true" /> {minutes} min read
+              </span>
+            </div>
+          </Container>
         </header>
 
-        <div className="container-x">
-          <ArticleCover article={a} className="-mt-px aspect-[21/9] rounded-b-[var(--radius-card)]" />
-        </div>
+        {/* Featured image */}
+        <Container size="narrow" className="-mt-24 lg:-mt-32">
+          <div className="overflow-hidden rounded-2xl border border-white/10 shadow-[0_40px_80px_-40px_rgb(6_20_41/0.6)]">
+            <ArticleCover article={article} priority />
+          </div>
+        </Container>
 
-        <div className="container-x grid grid-cols-[minmax(0,1fr)] gap-12 py-14 md:py-20 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
-          <aside className="lg:sticky lg:top-28 lg:self-start">
-            <nav aria-label="Table of contents" className="rounded-[var(--radius-card)] border border-line p-5">
-              <p className="font-mono text-[11px] tracking-[0.14em] text-mist uppercase">Contents</p>
-              <ol className="mt-4 space-y-2.5 text-[14.5px]">
-                {a.sections.map((s, i) => (
-                  <li key={s.id} className="flex gap-2.5">
-                    <span className="font-mono text-[11px] leading-6 text-mist">{String(i + 1).padStart(2, "0")}</span>
-                    <a href={`#${s.id}`} className="text-slate-ink hover:text-ink">
-                      {s.heading}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-          </aside>
-
-          <div className="prose-oz max-w-[720px]">
-            {a.sections.map((s, i) => (
-              <section key={s.id} aria-labelledby={s.id}>
-                {i === 0 && s.heading === "Introduction" ? (
-                  <h2 id={s.id} className="sr-only">
-                    {s.heading}
-                  </h2>
-                ) : (
-                  <h2 id={s.id}>{s.heading}</h2>
-                )}
-                {s.blocks.map(renderBlock)}
-              </section>
-            ))}
-
-            {/* End-of-article CTA */}
-            <aside className="not-prose mt-14 rounded-[var(--radius-card)] bg-ink p-8 text-white sm:p-10">
-              <p className="font-mono text-[11px] tracking-[0.14em] text-signal uppercase">Next step</p>
-              <p className="mt-3 text-[24px] leading-tight font-semibold tracking-tight">Want to know how visible your business is in Google and AI search?</p>
-              <p className="mt-3 text-[16px] text-[#b5bdcc]">Request a free visibility assessment, reviewed by our team.</p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Link href={ctas.assessment.href} className="btn btn-primary no-underline">
-                  Request a free assessment <ArrowRight className="arrow" aria-hidden />
-                </Link>
-                <Link href={ctas.discovery.href} className="btn btn-outline-light no-underline">
-                  {ctas.discovery.label}
-                </Link>
+        {/* Body */}
+        <Container className="pb-20 pt-12 lg:pb-28">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <aside className="hidden lg:col-span-3 lg:block">
+              <div className="sticky top-28">
+                <TableOfContents items={toc} />
+                <div className="mt-10 rounded-xl border border-sand-200 bg-sand-50 p-5">
+                  <ScanSearch className="size-5 text-accent-700" aria-hidden="true" />
+                  <p className="mt-3 text-sm font-semibold text-navy-950">How visible is your business?</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-slate-600">Get a free review of your search and AI visibility.</p>
+                  <Link href={SECONDARY_CTA.href} className="mt-3 inline-block text-sm font-semibold text-accent-700 hover:underline">
+                    {SECONDARY_CTA.label} →
+                  </Link>
+                </div>
               </div>
             </aside>
 
-            <Link href="/insights/" className="mt-10 inline-flex items-center gap-2 text-[15px] font-semibold no-underline">
-              <ArrowLeft className="size-4" aria-hidden /> All insights
-            </Link>
+            <div className="min-w-0 lg:col-span-8 lg:col-start-5">
+              {article.status === "draft" && <DraftBanner />}
+
+              {/* Mobile table of contents */}
+              <details className="group mt-6 rounded-xl border border-sand-200 p-5 lg:hidden">
+                <summary className="flex items-center justify-between text-sm font-semibold text-navy-950">
+                  Table of contents
+                  <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <ol className="mt-4 space-y-2 text-[15px]">
+                  {toc.map((t, i) => (
+                    <li key={t.id}>
+                      <a href={`#${t.id}`} className="text-slate-600 hover:text-accent-700">
+                        {i + 1}. {t.heading}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+
+              <div className="article-body mt-8">
+                <p className="text-[19px] leading-[1.75] text-slate-800">{article.intro}</p>
+
+                {article.keyTakeaways && (
+                  <div className="rounded-xl border border-sand-200 bg-sand-50 p-6 sm:p-7">
+                    <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-accent-700">Key takeaways</p>
+                    <CheckList items={article.keyTakeaways} className="mt-4" />
+                  </div>
+                )}
+
+                {article.sections.map((s) => (
+                  <section key={s.id} aria-labelledby={s.id}>
+                    <h2 id={s.id}>{s.heading}</h2>
+                    <div className="space-y-5">
+                      <ArticleBlocks blocks={s.blocks} />
+                    </div>
+                  </section>
+                ))}
+              </div>
+
+              {/* Author */}
+              <div className="mt-14 flex flex-col gap-4 border-t border-sand-200 pt-8 sm:flex-row sm:items-start">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-navy-950 font-display text-sm font-bold text-white">
+                  OZ
+                </span>
+                <div className="flex-1">
+                  <p className="text-sm text-slate-500">Written by</p>
+                  <p className="font-semibold text-navy-950">{article.author.name}</p>
+                  {article.status === "draft" && process.env.NODE_ENV === "development" && (
+                    <Placeholder className="mt-3" label="Author placeholder">
+                      Before publishing, attribute this article to a named author with relevant experience, and add a short bio.
+                    </Placeholder>
+                  )}
+                </div>
+              </div>
+
+              {/* End CTA */}
+              <div className="relative isolate mt-12 overflow-hidden rounded-2xl bg-navy-950 p-8 sm:p-10">
+                <div aria-hidden="true" className="bg-grid-dark absolute inset-0 -z-10 opacity-60" />
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent-300">Next step</p>
+                <h2 className="mt-4 text-2xl font-bold text-white sm:text-3xl">Want to know where your business stands?</h2>
+                <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-slate-300">
+                  Our team will review your website, search presence and AI search visibility, and share the opportunities we find.
+                </p>
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                  <ButtonLink href={SECONDARY_CTA.href} arrow>
+                    {SECONDARY_CTA.label}
+                  </ButtonLink>
+                  <ButtonLink href={PRIMARY_CTA.href} variant="secondary-dark">
+                    {PRIMARY_CTA.label}
+                  </ButtonLink>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </Container>
       </article>
 
-      <section className="section-tight border-t border-line bg-paper">
-        <div className="container-x">
-          <h2 className="t-3">Related insights</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {related.map((r) => (
-              <ArticleCard key={r.slug} article={r} />
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Related */}
+      {related.length > 0 && (
+        <section aria-labelledby="related-heading" className="border-t border-sand-200 bg-sand-50 py-16 sm:py-20">
+          <Container>
+            <h2 id="related-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+              Related articles
+            </h2>
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {related.map((r, i) => (
+                <ArticleCard key={r.slug} article={r} index={i} />
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
-      <CtaBand />
+      {article.status === "published" && article.publishedAt && (
+        <JsonLd
+          data={articleSchema({
+            title: article.title,
+            description: article.description,
+            path,
+            authorName: article.author.name,
+            publishedAt: article.publishedAt,
+            updatedAt: article.updatedAt,
+            image: article.image?.src,
+          })}
+        />
+      )}
     </>
   );
 }

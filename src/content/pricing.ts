@@ -1,21 +1,38 @@
-export type Plan = {
-  id: "visibility" | "growth" | "authority";
+import type { FAQItem } from "./types";
+
+/**
+ * Search & AI Visibility packages (the SEO & AI Search Optimization service).
+ * Tier names describe the client's stage, deliberately distinct from the
+ * site's three outcomes (Visibility, Growth, Operations).
+ * Deliverable quantities (articles, links, hours, pages) are deliberately
+ * NOT listed: they are agreed during scoping based on the audit and capacity.
+ */
+
+/** Product-line label shown with the tier names, e.g. "Search & AI Visibility · Momentum". */
+export const PACKAGE_LINE = "Search & AI Visibility";
+
+export type PricingTier = {
+  id: "foundation" | "momentum" | "authority";
   name: string;
   price: number;
-  tagline: string;
-  forWho: string;
-  featured?: boolean;
-  inherits?: string;
+  cadence: string;
+  audience: string;
+  description: string;
+  recommended?: boolean;
+  inheritsFrom?: string;
   features: string[];
+  cta: string;
 };
 
-export const plans: Plan[] = [
+export const pricingTiers: PricingTier[] = [
   {
-    id: "visibility",
-    name: "OPERZAA Foundation",
+    id: "foundation",
+    name: "Foundation",
     price: 499,
-    tagline: "Build a solid search foundation.",
-    forWho: "For small businesses establishing their online presence.",
+    cadence: "/month",
+    audience: "For small businesses establishing their online presence.",
+    description:
+      "The essential foundations: a clear audit, a technically sound website and the local and AI search basics most businesses are missing.",
     features: [
       "Initial SEO audit",
       "Technical and on-page SEO",
@@ -24,87 +41,117 @@ export const plans: Plan[] = [
       "AI search visibility baseline",
       "Monthly reporting",
     ],
+    cta: "Start with Foundation",
   },
   {
-    id: "growth",
-    name: "OPERZAA Momentum",
+    id: "momentum",
+    name: "Momentum",
     price: 999,
-    tagline: "Grow visibility in Google and AI search.",
-    forWho: "For businesses ready to compete actively for search demand.",
-    featured: true,
-    inherits: "Everything in Foundation, plus:",
+    cadence: "/month",
+    audience: "For businesses ready to grow visibility consistently.",
+    description:
+      "Our recommended package. Ongoing technical work, content and authority building, with AI Search Optimization built into the strategy from the start.",
+    recommended: true,
+    inheritsFrom: "Everything in Foundation, plus:",
     features: [
       "Ongoing technical SEO",
-      "Content optimisation and production",
-      "GEO/AEO implementation",
+      "Content optimization and production",
+      "GEO / AEO implementation",
       "AI search visibility monitoring",
       "Competitor research",
       "Authority-building activities",
       "Monthly strategy call",
     ],
+    cta: "Choose Momentum",
   },
   {
     id: "authority",
-    name: "OPERZAA Authority",
+    name: "Authority",
     price: 1999,
-    tagline: "Lead a competitive market.",
-    forWho: "For established businesses in competitive markets.",
-    inherits: "Everything in Momentum, plus:",
+    cadence: "/month",
+    audience: "For established businesses in competitive markets.",
+    description:
+      "A more intensive program for businesses competing hard for visibility, combining advanced technical work, expanded content and digital PR.",
+    inheritsFrom: "Everything in Momentum, plus:",
     features: [
       "Advanced technical SEO",
       "Expanded content production",
       "Digital PR and authority building",
       "Advanced GEO strategy",
-      "Conversion optimisation",
+      "Conversion optimization",
       "Competitor monitoring",
       "Dedicated strategic reporting",
     ],
+    cta: "Discuss Authority",
   },
 ];
 
-type Cell = boolean | string;
-export const comparison: { group: string; rows: { label: string; values: [Cell, Cell, Cell] }[] }[] = [
+/** Comparison table rows. `true` = included, string = qualified inclusion, false = not included. */
+export type ComparisonRow = {
+  feature: string;
+  group: string;
+  values: Record<PricingTier["id"], boolean | string>;
+};
+
+export const comparisonRows: ComparisonRow[] = [
+  { group: "Foundations", feature: "Initial SEO audit", values: { foundation: true, momentum: true, authority: true } },
+  { group: "Foundations", feature: "Keyword research", values: { foundation: true, momentum: true, authority: true } },
+  { group: "Foundations", feature: "Local SEO fundamentals", values: { foundation: true, momentum: true, authority: true } },
+  { group: "Technical SEO", feature: "Technical and on-page SEO", values: { foundation: true, momentum: true, authority: true } },
+  { group: "Technical SEO", feature: "Ongoing technical SEO", values: { foundation: false, momentum: true, authority: true } },
+  { group: "Technical SEO", feature: "Advanced technical SEO", values: { foundation: false, momentum: false, authority: true } },
+  { group: "Content", feature: "Content optimization and production", values: { foundation: false, momentum: true, authority: "Expanded" } },
+  { group: "AI search", feature: "AI search visibility baseline", values: { foundation: true, momentum: true, authority: true } },
+  { group: "AI search", feature: "GEO / AEO implementation", values: { foundation: false, momentum: true, authority: "Advanced strategy" } },
+  { group: "AI search", feature: "AI search visibility monitoring", values: { foundation: false, momentum: true, authority: true } },
+  { group: "Authority & competition", feature: "Competitor research", values: { foundation: false, momentum: true, authority: true } },
+  { group: "Authority & competition", feature: "Competitor monitoring", values: { foundation: false, momentum: false, authority: true } },
+  { group: "Authority & competition", feature: "Authority-building activities", values: { foundation: false, momentum: true, authority: true } },
+  { group: "Authority & competition", feature: "Digital PR and authority building", values: { foundation: false, momentum: false, authority: true } },
+  { group: "Conversion", feature: "Conversion optimization", values: { foundation: false, momentum: false, authority: true } },
+  { group: "Reporting & strategy", feature: "Monthly reporting", values: { foundation: true, momentum: true, authority: true } },
+  { group: "Reporting & strategy", feature: "Monthly strategy call", values: { foundation: false, momentum: true, authority: true } },
+  { group: "Reporting & strategy", feature: "Dedicated strategic reporting", values: { foundation: false, momentum: false, authority: true } },
+];
+
+export const pricingExclusions = [
+  "Advertising spend (for example Google Ads or Meta Ads budgets), which is paid directly to the platform",
+  "Major website development, redesigns or rebuilds",
+  "Specialist third-party costs such as paid tools, licenses, media placements or distribution fees",
+];
+
+export const pricingFaqs: FAQItem[] = [
   {
-    group: "Foundations",
-    rows: [
-      { label: "Initial SEO audit", values: [true, true, true] },
-      { label: "Technical and on-page SEO", values: ["Initial", "Ongoing", "Advanced"] },
-      { label: "Keyword research", values: [true, true, true] },
-      { label: "Local SEO fundamentals", values: [true, true, true] },
-    ],
+    question: "Why don't you list exact numbers of articles or backlinks?",
+    answer:
+      "Because the right amount depends on your website, market and competition. Fixed quotas encourage volume over quality. We agree the scope of deliverables with you after the initial audit, and you'll always know what is planned for each month.",
   },
   {
-    group: "Content & authority",
-    rows: [
-      { label: "Content optimisation and production", values: [false, true, "Expanded"] },
-      { label: "Authority-building activities", values: [false, true, true] },
-      { label: "Digital PR", values: [false, false, true] },
-      { label: "Conversion optimisation", values: [false, false, true] },
-    ],
+    question: "Do you guarantee rankings or AI citations?",
+    answer:
+      "No. Search engines and AI platforms decide what they show, and their systems change frequently. Anyone guaranteeing specific rankings or AI recommendations is overpromising. We commit to doing high-quality work, being transparent and reporting honestly.",
   },
   {
-    group: "AI search (GEO/AEO)",
-    rows: [
-      { label: "AI search visibility baseline", values: [true, true, true] },
-      { label: "GEO/AEO implementation", values: [false, true, "Advanced strategy"] },
-      { label: "AI search visibility monitoring", values: [false, true, true] },
-    ],
+    question: "How long before I see results?",
+    answer:
+      "Technical fixes can have an effect within weeks, but meaningful organic growth usually takes several months and depends on your starting point and competition. We'll share realistic expectations for your situation after the audit.",
   },
   {
-    group: "Insight & reporting",
-    rows: [
-      { label: "Monthly reporting", values: [true, true, "Dedicated strategic reporting"] },
-      { label: "Competitor research", values: [false, true, "Ongoing monitoring"] },
-      { label: "Monthly strategy call", values: [false, true, true] },
-    ],
+    question: "What isn't included in the monthly fee?",
+    answer:
+      "Advertising spend, major website development and specialist third-party costs (such as paid tools, licenses or media placements) are separate. We'll always discuss any additional cost with you before it is incurred.",
+  },
+  {
+    question: "Which package should I choose?",
+    answer:
+      "Foundation suits smaller businesses getting the essentials in place. Momentum is our recommended package for most businesses that want consistent progress. Authority is for established businesses in competitive markets. If you're unsure, request a free visibility assessment and we'll recommend a fit.",
+  },
+  {
+    question: "Can you create a custom package?",
+    answer:
+      "Yes. If you need multiple locations, multiple markets or languages, or a combination of SEO with sales, support or automation services, we'll scope a custom proposal.",
   },
 ];
 
-export const pricingFaqs = [
-  { q: "Are there setup fees or long contracts?", a: "Your proposal will set out any one-off setup work and the minimum term before you commit. SEO compounds over months, so we recommend planning for at least six months, but the terms are agreed with you up front, in writing." },
-  { q: "What exactly is included each month?", a: "Each package defines the type of work included. The specific monthly deliverables, such as how much content is produced, depend on your goals, market and website, and are agreed in your scope before work starts." },
-  { q: "Is advertising spend included?", a: "No. Advertising spend on Google, Meta or other platforms, major website development or redesign, and specialist third-party costs such as paid tools, sponsored placements or translation are separate and agreed in advance." },
-  { q: "Do you guarantee rankings or AI citations?", a: "No. Search engines and AI platforms decide what they show. We guarantee the work, a transparent methodology and honest reporting, not outcomes we do not control." },
-  { q: "Can I change packages later?", a: "Yes. You can move between packages as your needs change, and we will agree the timing and any scope changes with you." },
-  { q: "Are prices in US dollars?", a: "Yes, prices are shown in US dollars per month, excluding any applicable taxes. If you would prefer to be invoiced in another currency, raise it on your discovery call." },
-];
+export const formatPrice = (value: number) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
